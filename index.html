@@ -52,7 +52,7 @@
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: rgba(250, 244, 248, 0.9);
+      color: rgba(250, 244, 248, 0.92);
       text-shadow: 0 0 14px rgba(255, 130, 180, 0.35);
       white-space: nowrap;
       pointer-events: none;
@@ -82,8 +82,8 @@
       padding: 0 8px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(18, 12, 22, 0.72);
-      color: rgba(246, 240, 246, 0.92);
+      background: rgba(18, 12, 22, 0.78);
+      color: rgba(246, 240, 246, 0.94);
       font-family: inherit;
       font-size: 11px;
       font-weight: 600;
@@ -99,13 +99,13 @@
 
     .btn:active {
       transform: scale(0.93);
-      background: rgba(45, 24, 42, 0.85);
+      background: rgba(45, 24, 42, 0.9);
     }
 
     .btn.zoom-label {
       min-width: 44px;
       font-size: 10px;
-      color: rgba(226, 214, 226, 0.82);
+      color: rgba(226, 214, 226, 0.85);
     }
 
     .btn.active-toggle {
@@ -115,14 +115,14 @@
 
     .btn.replay {
       padding: 0 11px;
-      background: rgba(215, 68, 126, 0.22);
-      border-color: rgba(255, 138, 186, 0.52);
+      background: rgba(215, 68, 126, 0.25);
+      border-color: rgba(255, 138, 186, 0.58);
       color: #ffdce9;
-      box-shadow: 0 0 16px rgba(255, 90, 150, 0.18);
+      box-shadow: 0 0 16px rgba(255, 90, 150, 0.2);
     }
 
     .btn.replay:active {
-      background: rgba(235, 82, 140, 0.36);
+      background: rgba(235, 82, 140, 0.4);
     }
 
     @media (max-width: 345px) {
@@ -130,37 +130,16 @@
       .topbar { justify-content: center; }
     }
 
-    /* Мягкая подпись со сменой фраз */
-    .phrase-banner {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      text-align: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(13px, 3.6vw, 15.5px);
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: rgba(255, 228, 239, 0.94);
-      text-shadow: 0 0 18px rgba(255, 105, 165, 0.55);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .phrase-banner.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Подсказка жестов */
     .hint {
       position: fixed;
-      left: 14px;
-      font-size: 9.8px;
-      letter-spacing: 0.02em;
-      color: rgba(230, 218, 230, 0.45);
+      top: max(46px, env(safe-area-inset-top) + 44px);
+      left: 12px;
+      right: 12px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      color: rgba(230, 214, 228, 0.48);
       pointer-events: none;
       z-index: 6;
       opacity: 0;
@@ -168,17 +147,170 @@
     }
     .hint.show { opacity: 1; }
 
+    /* Единый нижний стек над панелью кода: подпись + кнопки (никогда не наезжают друг на друга) */
+    .bottom-overlay {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px 8px;
+      pointer-events: none;
+      z-index: 10;
+      transition: bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phrase-banner {
+      width: 100%;
+      min-height: 22px;
+      padding: 0 8px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(13px, 3.6vw, 15.5px);
+      line-height: 1.25;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255, 228, 240, 0.96);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 105, 165, 0.55);
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+
+    .phrase-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .phrase-banner.reply {
+      color: #fff0f6;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 92, 152, 0.85);
+    }
+
+    /* Кнопки действий: Поцеловать / Обнять / Люблю тебя */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 430px;
+      pointer-events: auto;
+    }
+
+    .action-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 38px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 166, 206, 0.28);
+      background: rgba(20, 11, 24, 0.82);
+      color: #fdeaf2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(11px, 3vw, 12.5px);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .action-btn .emoji {
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .action-btn:active {
+      transform: scale(0.93);
+    }
+
+    .action-btn[data-action="kiss"] {
+      border-color: rgba(255, 120, 174, 0.36);
+    }
+    .action-btn[data-action="kiss"]:active {
+      background: rgba(210, 56, 118, 0.35);
+      box-shadow: 0 0 18px rgba(255, 86, 148, 0.4);
+    }
+
+    .action-btn[data-action="hug"] {
+      border-color: rgba(255, 192, 152, 0.34);
+    }
+    .action-btn[data-action="hug"]:active {
+      background: rgba(218, 126, 86, 0.30);
+      box-shadow: 0 0 18px rgba(255, 172, 120, 0.38);
+    }
+
+    .action-btn[data-action="love"] {
+      border-color: rgba(255, 96, 140, 0.42);
+      background: rgba(42, 12, 26, 0.85);
+    }
+    .action-btn[data-action="love"]:active {
+      background: rgba(226, 44, 96, 0.42);
+      box-shadow: 0 0 20px rgba(255, 62, 118, 0.48);
+    }
+
+    .count-pill {
+      display: none;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: rgba(255, 112, 166, 0.28);
+      color: #ffdce9;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 17px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-pill.visible {
+      display: inline-block;
+    }
+
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); background: rgba(255, 112, 166, 0.55); }
+      100% { transform: scale(1); }
+    }
+
+    .count-pill.pop {
+      animation: pillPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes btnPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.95); }
+      75% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .action-btn.bump {
+      animation: btnPulse 0.30s ease;
+    }
+
     /* Панель кода tulips.py */
     .code-panel {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 22vh;
-      min-height: 138px;
-      max-height: 196px;
-      background: linear-gradient(to bottom, rgba(10, 6, 14, 0.88), rgba(5, 3, 8, 0.98) 22%);
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      height: 20vh;
+      min-height: 124px;
+      max-height: 178px;
+      background: linear-gradient(to bottom, rgba(10, 6, 14, 0.92), rgba(5, 3, 8, 0.99) 24%);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
       padding: 6px 0 calc(8px + env(safe-area-inset-bottom));
       overflow: hidden;
       z-index: 8;
@@ -195,8 +327,8 @@
       height: 100%;
       overflow: hidden;
       position: relative;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 84%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
     }
 
     .code-track {
@@ -211,15 +343,15 @@
       padding: 0 12px;
       font-size: clamp(9.5px, 2.55vw, 11px);
       white-space: pre;
-      opacity: 0.54;
+      opacity: 0.56;
       border-left: 2px solid transparent;
       transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
     .code-line.active {
       opacity: 1;
-      background: rgba(255, 118, 174, 0.12);
-      border-left-color: rgba(255, 146, 194, 0.85);
+      background: rgba(255, 118, 174, 0.14);
+      border-left-color: rgba(255, 146, 194, 0.88);
     }
 
     .ln {
@@ -254,8 +386,22 @@
     </div>
   </div>
 
-  <div class="phrase-banner" id="phraseBanner"></div>
-  <div class="hint" id="hint">1 палец — крутить · 2 — зум</div>
+  <div class="hint" id="hint">1 палец — крутить · 2 пальца — зум и сдвиг</div>
+
+  <div class="bottom-overlay" id="bottomOverlay">
+    <div class="phrase-banner" id="phraseBanner"></div>
+    <div class="action-bar" id="actionBar">
+      <button class="action-btn" data-action="kiss" type="button">
+        <span class="emoji">💋</span><span>Поцеловать</span><span class="count-pill" id="cnt-kiss">0</span>
+      </button>
+      <button class="action-btn" data-action="hug" type="button">
+        <span class="emoji">🤗</span><span>Обнять</span><span class="count-pill" id="cnt-hug">0</span>
+      </button>
+      <button class="action-btn" data-action="love" type="button">
+        <span class="emoji">❤️</span><span>Люблю тебя</span><span class="count-pill" id="cnt-love">0</span>
+      </button>
+    </div>
+  </div>
 
   <div class="code-panel" id="codePanel">
     <div class="code-viewport">
@@ -264,7 +410,7 @@
   </div>
 
   <script>
-    // ================== НАСТРОЙКИ ==================
+    // ================== НАСТРОЙКИ ТЕКСТА ==================
     const CONFIG = {
       headerText: "для тебя",
       phrases: [
@@ -281,9 +427,34 @@
       paperWords: "для тебя·рядом·всегда·нежность·тепло·",
       leafWords: "leaf()stem()spring·",
       wingWords: "morpho*wing()✦",
-      phraseIntervalMs: 3200
+      phraseIntervalMs: 3100
     };
-    // ===============================================
+
+    // ================== НАСТРОЙКИ ФИДБЕКА ==================
+    const FEEDBACK = {
+      // Выбери режим: "none" | "ntfy" | "worker" | "gas" | "telegram"
+      mode: "none",
+
+      // 1) ntfy.sh (самый простой вариант с телефона, без токенов бота)
+      //    Придумай длинное случайное имя канала и подпишись в приложении ntfy
+      ntfyTopic: "",
+
+      // 2) Cloudflare Worker (безопасно шлёт прямо в Telegram, токен спрятан)
+      workerUrl: "",
+
+      // 3) Google Apps Script (пишет историю в Google Таблицу + шлёт в Telegram)
+      gasUrl: "",
+
+      // 4) Прямой Telegram Bot API (НЕ клади токен в публичный GitHub!)
+      tgBotToken: "",
+      tgChatId: "",
+
+      // Присылать уведомление, когда она просто открыла букет
+      trackOpen: true,
+      // Пауза склейки быстрых нажатий в одно сообщение (мс)
+      batchDelayMs: 2200
+    };
+    // =======================================================
 
     // Telegram WebApp инициализация
     const tg = window.Telegram && window.Telegram.WebApp;
@@ -302,7 +473,158 @@
 
     document.getElementById("headerText").textContent = CONFIG.headerText;
 
-    // Строки окна кода tulips.py
+    // ================== УЧЁТ НАЖАТИЙ И ОТПРАВКА ФИДБЕКА ==================
+    const STORE_KEY = "tulip_gift_stats_v1";
+    const SESSION_OPEN_KEY = "tulip_gift_opened_session_v1";
+    const pageOpenedAt = Date.now();
+
+    function loadStats() {
+      const base = { kiss: 0, hug: 0, love: 0, visits: 0 };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return { ...base, ...JSON.parse(raw) };
+      } catch (e) {}
+      return base;
+    }
+    function saveStats(s) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    const stats = loadStats();
+    let isNewSession = true;
+    try {
+      if (sessionStorage.getItem(SESSION_OPEN_KEY)) isNewSession = false;
+      else sessionStorage.setItem(SESSION_OPEN_KEY, "1");
+    } catch (e) {}
+    if (isNewSession) {
+      stats.visits += 1;
+      saveStats(stats);
+    }
+
+    const pendingDelta = { kiss: 0, hug: 0, love: 0 };
+    let flushTimer = null;
+
+    function getViewerLabel() {
+      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (!u) return "из браузера";
+      const name = [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
+      return u.username ? `${name || "она"} (@${u.username})` : (name || "она");
+    }
+
+    function formatDuration(sec) {
+      if (sec < 60) return `${sec} сек`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return s > 0 ? `${m} мин ${s} сек` : `${m} мин`;
+    }
+
+    function pluralRaz(n) {
+      const a = Math.abs(n) % 100;
+      const b = a % 10;
+      if (a > 10 && a < 20) return "раз";
+      if (b > 1 && b < 5) return "раза";
+      return "раз";
+    }
+
+    function buildFeedbackPayload(eventType, delta) {
+      const elapsedSec = Math.max(1, Math.round((Date.now() - pageOpenedAt) / 1000));
+      const who = getViewerLabel();
+      let lines = [];
+
+      if (eventType === "open") {
+        lines.push(`🌷 Букет открыли (${who})`);
+        lines.push(`Открытий с этого устройства: ${stats.visits}`);
+      } else {
+        lines.push(`💌 Реакция в букете (${who})`);
+        if (delta.kiss > 0) lines.push(`💋 Поцеловать: +${delta.kiss} (всего ${stats.kiss} ${pluralRaz(stats.kiss)})`);
+        if (delta.hug > 0)  lines.push(`🤗 Обнять: +${delta.hug} (всего ${stats.hug} ${pluralRaz(stats.hug)})`);
+        if (delta.love > 0) lines.push(`❤️ Люблю тебя: +${delta.love} (всего ${stats.love} ${pluralRaz(stats.love)})`);
+        lines.push(`⏱ В букете: ${formatDuration(elapsedSec)} · Открытий: ${stats.visits}`);
+      }
+
+      return {
+        event: eventType,
+        who,
+        delta: { ...delta },
+        totals: { kiss: stats.kiss, hug: stats.hug, love: stats.love },
+        visits: stats.visits,
+        elapsedSec,
+        timestamp: new Date().toISOString(),
+        text: lines.join("\n")
+      };
+    }
+
+    function dispatchFeedback(payload) {
+      const mode = FEEDBACK.mode;
+      if (!mode || mode === "none") return;
+
+      try {
+        if (mode === "ntfy" && FEEDBACK.ntfyTopic) {
+          fetch("https://ntfy.sh/" + encodeURIComponent(FEEDBACK.ntfyTopic), {
+            method: "POST",
+            headers: { "Title": "Tulip Gift" },
+            body: payload.text,
+            keepalive: true
+          }).catch(() => {});
+        } else if (mode === "worker" && FEEDBACK.workerUrl) {
+          fetch(FEEDBACK.workerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        } else if (mode === "gas" && FEEDBACK.gasUrl) {
+          // text/plain + no-cors избавляет от CORS preflight у Google Apps Script
+          fetch(FEEDBACK.gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        } else if (mode === "telegram" && FEEDBACK.tgBotToken && FEEDBACK.tgChatId) {
+          fetch(`https://api.telegram.org/bot${FEEDBACK.tgBotToken}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: FEEDBACK.tgChatId, text: payload.text }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function flushPending() {
+      if (flushTimer) {
+        clearTimeout(flushTimer);
+        flushTimer = null;
+      }
+      const totalNew = pendingDelta.kiss + pendingDelta.hug + pendingDelta.love;
+      if (totalNew <= 0) return;
+      const snap = { ...pendingDelta };
+      pendingDelta.kiss = 0;
+      pendingDelta.hug = 0;
+      pendingDelta.love = 0;
+      dispatchFeedback(buildFeedbackPayload("reaction", snap));
+    }
+
+    function queueReactionFeedback(kind) {
+      pendingDelta[kind] += 1;
+      if (flushTimer) clearTimeout(flushTimer);
+      flushTimer = setTimeout(flushPending, FEEDBACK.batchDelayMs);
+    }
+
+    // Досылаем накопленные нажатия, если она свернула или закрыла экран
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushPending();
+    });
+    window.addEventListener("pagehide", flushPending);
+
+    // Тихое уведомление об открытии подарка (один раз за сессию)
+    if (isNewSession && FEEDBACK.trackOpen) {
+      setTimeout(() => dispatchFeedback(buildFeedbackPayload("open", { kiss: 0, hug: 0, love: 0 })), 800);
+    }
+
+    // ================== ОКНО КОДА tulips.py ==================
     const CODE_LINES = [
       [1, [["k","NOTES "],["p","= ["]]],
       [2, [["s",'  "люблю тебя"'],["p",", "],["s",'"ценю тебя"'],["p",","]]],
@@ -311,21 +633,22 @@
       [5, [["s",'  "любимая моя девочка"'],["p",","]]],
       [6, [["s",'  "я горжусь тобой"'],["p",", "],["s",'"ты самая лучшая"']]],
       [7, [["p","]"]]],
-      [8, [["k","def "],["f","wrap_korean_paper"],["p","("],["v","layers"],["p","="],["n","2"],["p","):"]]],
-      [9, [["v","  cone "],["p","= "],["f","pleat_skirt"],["p","("],["v","blush_paper"],["p",", "],["n","7"],["p",")"]]],
+      [8, [["k","def "],["f","wrap_korean_paper"],["p","("],["v","open_front"],["p","="],["k","True"],["p","):"]]],
+      [9, [["v","  cone "],["p","= "],["f","pleat_fan"],["p","("],["v","blush_paper"],["p",", "],["n","2"],["p",")"]]],
       [10,[["v","  ribbon "],["p","= "],["f","tie_satin_bow"],["p","("],["v","waist_y"],["p","=-"],["n","0.68"],["p",")"]]],
       [11,[["k","def "],["f","add_foliage"],["p","("],["v","stems"],["p",", "],["v","eucalyptus"],["p","="],["n","6"],["p","):"]]],
-      [12,[["v","  leaves "],["p","= "],["f","curve_lance"],["p","("],["n","14"],["p",", "],["v","dew"],["p","="],["k","True"],["p",")"]]],
+      [12,[["v","  leaves "],["p","= "],["f","tuck_inside"],["p","("],["n","10"],["p",", "],["v","wrap"],["p",")"]]],
       [13,[["k","def "],["f","build_tulip"],["p","("],["v","palette"],["p",", "],["v","openness"],["p",", "],["v","words"],["p","):"]]],
       [14,[["k","  for "],["v","p "],["k","in "],["f","range"],["p","("],["n","6"],["p","): "],["c","# inner + outer whorls"]]],
       [15,[["v","    cup "],["p","= "],["f","goblet_arc"],["p","("],["v","p"],["p",", "],["v","openness"],["p",")"]]],
       [16,[["v","    petal "],["p","= "],["f","weave_text"],["p","("],["v","cup"],["p",", "],["v","words"],["p",")"]]],
       [17,[["v","  stamen "],["p","= "],["f","glow_anthers"],["p","("],["v","GOLD"],["p",")"]]],
       [18,[["v","bouquet "],["p","= "],["f","bloom_all"],["p","("],["n","15"],["p",", "],["v","NOTES"],["p",")"]]],
-      [19,[["v","morpho"],["p","."],["f","perch"],["p","("],["v","bouquet"],["p","."],["v","hero_tulip"],["p",")"]]],
-      [20,[["k","return "],["v","camera"],["p","."],["f","focus"],["p","("],["v","hero_tulip"],["p",", "],["v","zoom"],["p","="],["n","2.1"],["p",")"]]]
+      [19,[["v","morpho"],["p","."],["f","perch"],["p","("],["v","bouquet"],["p","."],["v","crown"],["p",")"]]],
+      [20,[["k","return "],["v","camera"],["p","."],["f","focus"],["p","("],["v","hero_tulip"],["p",", "],["v","zoom"],["p","="],["n","1.85"],["p",")"]]]
     ];
 
+    const bottomOverlay = document.getElementById("bottomOverlay");
     const codePanel = document.getElementById("codePanel");
     const codeTrack = document.getElementById("codeTrack");
     const phraseBanner = document.getElementById("phraseBanner");
@@ -367,6 +690,121 @@
       codeTrack.style.transform = `translateY(${-scroll}px)`;
     }
 
+    // ================== ЭФФЕКТЫ КНОПОК (ПОЦЕЛУИ / ОБЪЯТИЯ / ЛЮБОВЬ) ==================
+    const ACTION_META = {
+      kiss: {
+        particles: ["💋", "😘", "💕", "✨"],
+        replies: [
+          "поймал твой поцелуй 💋",
+          "целую тебя в ответ миллион раз",
+          "улыбаюсь прямо сейчас",
+          "очень соскучился по твоим губам"
+        ],
+        glow: [255, 72, 136],
+        haptic: "medium",
+        zoomBump: 0.025
+      },
+      hug: {
+        particles: ["🤗", "🤍", "✨", "🌸"],
+        replies: [
+          "крепко-крепко обнимаю тебя",
+          "прижимаю к себе поближе",
+          "рядом с тобой всегда тепло",
+          "держи мои самые тёплые объятия"
+        ],
+        glow: [255, 180, 138],
+        haptic: "medium",
+        zoomBump: 0.045
+      },
+      love: {
+        particles: ["❤️", "💗", "💖", "💕", "✨"],
+        replies: [
+          "и я тебя очень сильно люблю ❤️",
+          "ты моя самая лучшая девочка",
+          "безумно дорожу тобой",
+          "я горжусь тобой и верю в тебя"
+        ],
+        glow: [255, 52, 108],
+        haptic: "heavy",
+        zoomBump: 0.06
+      }
+    };
+
+    const replyIdx = { kiss: 0, hug: 0, love: 0 };
+    const bursts = [];
+    let actionPulse = 0;
+    let actionGlow = [255, 72, 136];
+    let actionZoomBump = 0;
+    let replyOverrideUntil = 0;
+
+    function updateCounterPill(kind, animate = false) {
+      const el = document.getElementById(`cnt-${kind}`);
+      if (!el) return;
+      const val = stats[kind] || 0;
+      el.textContent = String(val);
+      el.classList.toggle("visible", val > 0);
+      if (animate && val > 0) {
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+      }
+    }
+
+    function spawnBurst(kind, originX, originY) {
+      const meta = ACTION_META[kind];
+      const count = kind === "love" ? 18 : 14;
+      for (let i = 0; i < count; i++) {
+        const ch = meta.particles[i % meta.particles.length];
+        bursts.push({
+          x: originX + (Math.random() - 0.5) * 44,
+          y: originY - 6 + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 145,
+          vy: -(165 + Math.random() * 195),
+          wobblePhase: Math.random() * Math.PI * 2,
+          wobbleAmp: 20 + Math.random() * 34,
+          size: 16 + Math.random() * 12,
+          ch,
+          age: 0,
+          life: 1.45 + Math.random() * 0.85
+        });
+      }
+    }
+
+    function showReply(text) {
+      replyOverrideUntil = performance.now() + 2600;
+      phraseBanner.classList.add("reply", "show");
+      phraseBanner.textContent = text;
+    }
+
+    document.querySelectorAll(".action-btn").forEach(btn => {
+      const kind = btn.dataset.action;
+      updateCounterPill(kind, false);
+      btn.addEventListener("click", () => {
+        const meta = ACTION_META[kind];
+        haptic(meta.haptic);
+
+        stats[kind] += 1;
+        saveStats(stats);
+        updateCounterPill(kind, true);
+        queueReactionFeedback(kind);
+
+        btn.classList.remove("bump");
+        void btn.offsetWidth;
+        btn.classList.add("bump");
+
+        const rect = btn.getBoundingClientRect();
+        spawnBurst(kind, rect.left + rect.width * 0.5, rect.top);
+
+        actionPulse = 1.0;
+        actionGlow = meta.glow;
+        actionZoomBump = meta.zoomBump;
+
+        const msg = meta.replies[replyIdx[kind] % meta.replies.length];
+        replyIdx[kind] += 1;
+        showReply(msg);
+      });
+    });
+
     // ================== МАТЕМАТИКА ==================
     const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -404,32 +842,55 @@
       return { up, right, fwd };
     }
 
+    // ================== ОГИБАЮЩАЯ ОБЁРТКИ ==================
+    const WAIST_Y = -0.68;
+    const PAPER_MAX_Y = 1.24;
+
+    function getPaperBaseTopY(sinA) {
+      const uBack = clamp((1 - sinA) * 0.5, 0, 1);
+      return -0.06 + 1.30 * Math.pow(uBack, 0.90);
+    }
+
+    function getPaperPeak(a, corners, phaseOff, sinA) {
+      const uBack = clamp((1 - sinA) * 0.5, 0, 1);
+      const backMask = smoothstep(0.28, 0.72, uBack);
+      return Math.sin(a * corners + phaseOff) * 0.08 * backMask;
+    }
+
+    function getPaperInnerR(y) {
+      const t = clamp((y - WAIST_Y) / (PAPER_MAX_Y - WAIST_Y), 0, 1);
+      return 0.21 + 1.06 * Math.pow(t, 0.78);
+    }
+
+    function tuckInsideWrap(x, y, z, margin) {
+      if (y <= WAIST_Y + 0.01) return [x, y, z];
+      const a = Math.atan2(z, x);
+      const sinA = Math.sin(a);
+      const lipY = getPaperBaseTopY(sinA) + 0.06;
+      if (y < lipY + 0.07) {
+        const maxR = Math.max(0.06, getPaperInnerR(y) - margin);
+        const r = Math.hypot(x, z);
+        if (r > maxR) {
+          const k = maxR / r;
+          return [x * k, y, z * k];
+        }
+      }
+      return [x, y, z];
+    }
+
     // ================== СБОРКА 3D-БУКЕТА ==================
     const rand = mulberry32(20270308);
     const pts = [];
     const dewdrops = [];
 
     const PHRASE_STREAM = CONFIG.phrases.join("·") + "·";
-    let phrasePtr = 0;
-    let paperPtr = 0;
-    let leafPtr = 0;
-    let wingPtr = 0;
+    let paperPtr = 0, leafPtr = 0, wingPtr = 0;
 
-    function nextPetalChar() {
-      return PHRASE_STREAM[phrasePtr++ % PHRASE_STREAM.length];
-    }
-    function nextPaperChar() {
-      return CONFIG.paperWords[paperPtr++ % CONFIG.paperWords.length];
-    }
-    function nextLeafChar() {
-      return CONFIG.leafWords[leafPtr++ % CONFIG.leafWords.length];
-    }
-    function nextWingChar() {
-      return CONFIG.wingWords[wingPtr++ % CONFIG.wingWords.length];
-    }
+    const nextPaperChar = () => CONFIG.paperWords[paperPtr++ % CONFIG.paperWords.length];
+    const nextLeafChar  = () => CONFIG.leafWords[leafPtr++ % CONFIG.leafWords.length];
+    const nextWingChar  = () => CONFIG.wingWords[wingPtr++ % CONFIG.wingWords.length];
 
-    // sway: 0 = бумага/бант, 0..1 = сила покачивания от ветерка
-    function addPt(x, y, z, nx, ny, nz, r, g, b, ch, order, step = 0.05, spec = 0.12, sway = 0, swaySeed = 0, twoSided = true) {
+    function pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, kind, step, spec, sway, swaySeed, twoSided = true) {
       const n = norm3(nx, ny, nz);
       pts.push({
         x, y, z,
@@ -439,216 +900,208 @@
         b: clamp(b | 0, 0, 255),
         ch,
         order: clamp(order, 0, 1),
+        kind,
         step,
         spec,
         sway,
         swaySeed,
         twoSided,
-        sx: (rand() - 0.5) * 0.95,
-        sy: (rand() - 0.5) * 0.85,
-        sz: (rand() - 0.5) * 0.95
+        sx: (rand() - 0.5) * 0.90,
+        sy: (rand() - 0.5) * 0.80,
+        sz: (rand() - 0.5) * 0.90
       });
     }
 
-    // 1. Двухслойная корейская обёртка (пыльный румянец внутри + тёплый дымчатый жемчуг снаружи)
-    function buildPaper() {
-      const waistY = -0.68;
+    const addPaperPt = (x, y, z, nx, ny, nz, r, g, b, ch, order, spec = 0.08) =>
+      pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, 4, 0.062, spec, 0, 0);
 
-      // Нижняя плиссированная юбка
-      const sRows = 38;
+    const addRibbonPt = (x, y, z, nx, ny, nz, r, g, b, ch, order, sway = 0, swaySeed = 0) =>
+      pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, 4, 0.044, 0.42, sway, swaySeed);
+
+    const addFoliagePt = (x, y, z, nx, ny, nz, r, g, b, ch, order, sway, swaySeed, spec = 0.22) => {
+      const [tx, ty, tz] = tuckInsideWrap(x, y, z, 0.12);
+      pushPt(tx, ty, tz, nx, ny, nz, r, g, b, ch, order, 1, 0.050, spec, sway, swaySeed);
+    };
+
+    const addFlowerPt = (x, y, z, nx, ny, nz, r, g, b, ch, order, step, spec, sway, swaySeed) => {
+      const [tx, ty, tz] = tuckInsideWrap(x, y, z, 0.10);
+      pushPt(tx, ty, tz, nx, ny, nz, r, g, b, ch, order, 1, step, spec, sway, swaySeed);
+    };
+
+    function buildPaper() {
+      const sRows = 22;
       for (let i = 0; i <= sRows; i++) {
         const s = i / sRows;
-        const y = lerp(-1.76, waistY, s);
-        const radBase = lerp(0.10, 0.36, Math.pow(s, 0.72)) * (1 - 0.38 * smoothstep(0.66, 1.0, s));
-        const cols = Math.max(20, Math.floor(radBase * 195));
+        const y = lerp(WAIST_Y, -1.52, s);
+        const baseR = 0.232 + 0.052 * Math.sin(s * Math.PI * 0.78);
+        const cols = Math.floor(baseR * 155);
         for (let j = 0; j < cols; j++) {
           const a = (j / cols) * Math.PI * 2;
-          const pleat = Math.sin(a * 7 + s * 1.15) * 0.022 * (1 - s * 0.35) + Math.sin(a * 14) * 0.008;
-          const r = radBase + pleat;
-          const shade = clamp(0.45 + 0.34 * Math.sin(a * 7 + s * 1.15) * 0.5 + 0.28 * s, 0.08, 1);
-          addPt(
+          const pleat = Math.sin(a * 7 + s * 0.9) * 0.016 * (0.35 + 0.65 * s);
+          const r = baseR + pleat;
+          const shade = clamp(0.32 + 0.42 * (0.5 + 0.5 * Math.sin(a * 7 + s * 0.9)) + 0.18 * (1 - s), 0.1, 1);
+          addPaperPt(
             r * Math.cos(a), y, r * Math.sin(a),
-            Math.cos(a), -0.15, Math.sin(a),
-            lerp(96, 224, shade),
-            lerp(56, 166, shade),
-            lerp(76, 184, shade),
+            Math.cos(a), -0.1, Math.sin(a),
+            lerp(66, 168, shade),
+            lerp(46, 118, shade),
+            lerp(60, 134, shade),
             nextPaperChar(),
-            0.03 + s * 0.26 + (rand() - 0.5) * 0.02,
-            0.055,
-            0.10,
-            0, 0
+            0.03 + (1 - s) * 0.20,
+            0.08
           );
         }
       }
 
-      // Донце снизу
-      for (let k = 0; k < 60; k++) {
-        const rr = Math.sqrt(rand()) * 0.10;
+      for (let k = 0; k < 44; k++) {
+        const rr = Math.sqrt(rand()) * 0.24;
         const a = rand() * Math.PI * 2;
-        addPt(rr * Math.cos(a), -1.76, rr * Math.sin(a), 0, -1, 0, 92, 54, 72, "·", 0.02, 0.06, 0, 0, 0);
+        addPaperPt(rr * Math.cos(a), -1.52, rr * Math.sin(a), 0, -1, 0, 58, 42, 54, "·", 0.02, 0.0);
       }
 
-      // Верхний воротник: layer 0 = внутренняя пудрово-розовая тишью, layer 1 = высокий внешний лист
       for (let layer = 0; layer < 2; layer++) {
-        const rows = layer === 0 ? 38 : 44;
-        const corners = layer === 0 ? 7 : 5;
-        const phaseOff = layer * 0.9;
-        const radScale = layer === 0 ? 0.96 : 1.12;
         const isInner = layer === 0;
+        const rows = isInner ? 26 : 30;
+        const corners = isInner ? 7 : 5;
+        const phaseOff = isInner ? 0.4 : 1.1;
 
         for (let i = 0; i <= rows; i++) {
           const s = i / rows;
-          const cols = Math.floor(lerp(36, 148, s));
+          const cols = Math.floor(lerp(30, isInner ? 96 : 112, Math.pow(s, 0.85)));
           for (let j = 0; j < cols; j++) {
             const a = (j / cols) * Math.PI * 2;
-            const sinA = Math.sin(a); // > 0 спереди (+Z), < 0 сзади (-Z)
-            const backLift = smoothstep(0.22, -0.88, sinA) * (isInner ? 0.42 : 0.68);
-            const wingLift = Math.pow(Math.abs(Math.cos(a)), 1.55) * (isInner ? 0.22 : 0.40);
-            const fold = Math.sin(a * corners + phaseOff) * (isInner ? 0.08 : 0.13) * s;
-            const wedge = Math.abs((((a / (Math.PI * 2)) * corners + 0.32 + layer * 0.18) % 1) * 2 - 1);
+            const sinA = Math.sin(a);
+            const baseTop = getPaperBaseTopY(sinA);
+            const peak = getPaperPeak(a, corners, phaseOff, sinA) * (isInner ? 1.0 : 1.35);
 
-            const rBase = lerp(0.22, 1.18 * radScale, Math.pow(s, 0.84));
-            const r = rBase * (0.86 + 0.22 * Math.pow(wedge, 1.15) * s) + fold;
+            let topY = baseTop + (isInner ? -0.02 : 0.07) + peak;
+            if (!isInner && sinA > 0.35) {
+              topY -= smoothstep(0.35, 1.0, sinA) * 0.14;
+            }
+            const y = lerp(WAIST_Y, topY, s);
 
-            const topY = (isInner ? 0.56 : 0.68) + backLift + wingLift + (isInner ? 0.09 : 0.18) * wedge;
-            // Спереди опускаем край, чтобы нижние тюльпаны красиво выступали
-            const frontDip = smoothstep(0.35, 1.0, sinA) * (isInner ? 0.38 : 0.48);
-            const y = lerp(waistY, topY - frontDip, s);
-
-            if (!isInner && sinA > 0.68 && s > 0.72) continue;
+            const innerWave = Math.sin(a * 7 + 0.4) * 0.024 * s;
+            const outerWave = Math.sin(a * 5 + 1.1) * 0.032 * s;
+            const r = isInner
+              ? getPaperInnerR(y) + innerWave
+              : getPaperInnerR(y) + 0.042 + 0.072 * s + outerWave;
 
             const crease = 0.5 + 0.5 * Math.sin(a * corners + phaseOff);
-            const edgeGlow = smoothstep(0.80, 1.0, s) * 0.25;
-            const tone = clamp(0.26 + 0.40 * crease + 0.26 * s + edgeGlow, 0.06, 1);
+            const edgeGlow = smoothstep(0.76, 1.0, s) * 0.30;
+            const innerShadow = isInner ? smoothstep(0.0, 0.65, (1 - sinA) * 0.5) * -0.14 : 0;
+            const tone = clamp(0.20 + 0.38 * crease + 0.24 * s + edgeGlow + innerShadow, 0.06, 1);
 
             let cr, cg, cb;
             if (isInner) {
-              // Нежная розовая тишью
-              cr = lerp(128, 248, tone);
-              cg = lerp(66, 196, tone);
-              cb = lerp(94, 214, tone);
+              cr = lerp(96, 224, tone);
+              cg = lerp(62, 174, tone);
+              cb = lerp(80, 188, tone);
             } else {
-              // Тёплая кремово-дымчатая обёртка с контрастом к ярким тюльпанам
-              cr = lerp(110, 232, tone);
-              cg = lerp(74, 186, tone);
-              cb = lerp(88, 198, tone);
+              cr = lerp(74, 188, tone);
+              cg = lerp(56, 146, tone);
+              cb = lerp(68, 158, tone);
             }
 
-            addPt(
-              r * Math.cos(a), y, r * Math.sin(a) * (isInner ? 0.92 : 0.96),
-              Math.cos(a), -0.28 + 0.22 * s, Math.sin(a),
+            addPaperPt(
+              r * Math.cos(a), y, r * Math.sin(a),
+              Math.cos(a), -0.25 + 0.22 * s, Math.sin(a),
               cr, cg, cb,
               nextPaperChar(),
-              0.29 + s * 0.22 + (isInner ? 0 : 0.03),
-              0.056,
-              0.12,
-              0.04 * s, a * 0.5
+              0.22 + s * 0.26 + (isInner ? 0 : 0.03),
+              0.08
             );
           }
         }
       }
     }
 
-    // 2. Атласная шёлковая лента и пышный бант
     function buildRibbon() {
-      const y0 = -0.68;
-      for (let i = 0; i < 6; i++) {
-        const y = y0 + (i - 2.5) * 0.026;
-        for (let j = 0; j < 82; j++) {
-          const a = (j / 82) * Math.PI * 2;
-          const r = 0.238 + 0.012 * Math.sin(a * 7);
-          addPt(r * Math.cos(a), y, r * Math.sin(a), Math.cos(a), 0, Math.sin(a), 244, 232, 236, "=", 0.31, 0.042, 0.42, 0, 0);
+      const y0 = WAIST_Y;
+      for (let i = 0; i < 5; i++) {
+        const y = y0 + (i - 2) * 0.028;
+        for (let j = 0; j < 66; j++) {
+          const a = (j / 66) * Math.PI * 2;
+          const r = 0.256 + 0.008 * Math.sin(a * 7);
+          addRibbonPt(r * Math.cos(a), y, r * Math.sin(a), Math.cos(a), 0, Math.sin(a), 246, 232, 238, "=", 0.30);
         }
       }
-      // Узелок по центру
-      for (let i = -3; i <= 3; i++) {
-        for (let j = -3; j <= 3; j++) {
-          addPt(i * 0.018, y0 + j * 0.018, 0.285 + (9 - i * i - j * j) * 0.004, 0, 0, 1, 250, 238, 242, "*", 0.33, 0.038, 0.5, 0, 0);
+      for (let i = -2; i <= 2; i++) {
+        for (let j = -2; j <= 2; j++) {
+          addRibbonPt(i * 0.020, y0 + j * 0.020, 0.302 + (8 - i * i - j * j) * 0.003, 0, 0, 1, 252, 240, 244, "*", 0.32);
         }
       }
-      // Две петли банта и развевающиеся концы
       for (let side = -1; side <= 1; side += 2) {
-        for (let i = 0; i <= 18; i++) {
-          const u = i / 18;
+        for (let i = 0; i <= 16; i++) {
+          const u = i / 16;
           const ang = u * Math.PI * 2;
-          const lx = side * (0.045 + 0.22 * Math.pow(Math.sin(u * Math.PI), 0.72));
-          const ly = y0 + 0.075 * Math.sin(ang) + 0.012;
-          const lz = 0.275 + 0.062 * Math.sin(u * Math.PI);
-          for (let w = -2; w <= 2; w++) {
-            addPt(lx, ly + w * 0.017, lz + Math.abs(w) * 0.008, side * 0.2, 0.15, 1, 246, 234, 238, "~", 0.33, 0.042, 0.45, 0, 0);
+          const lx = side * (0.045 + 0.21 * Math.pow(Math.sin(u * Math.PI), 0.72));
+          const ly = y0 + 0.072 * Math.sin(ang) + 0.01;
+          const lz = 0.292 + 0.060 * Math.sin(u * Math.PI);
+          for (let w = -1; w <= 1; w++) {
+            addRibbonPt(lx, ly + w * 0.022, lz + Math.abs(w) * 0.008, side * 0.2, 0.15, 1, 248, 236, 240, "~", 0.32);
           }
         }
-        for (let s = 0; s <= 20; s++) {
-          const t = s / 20;
-          const tx = side * (0.045 + t * 0.19 + Math.sin(t * 5.2) * 0.025);
+        for (let s = 0; s <= 18; s++) {
+          const t = s / 18;
+          const tx = side * (0.048 + t * 0.18 + Math.sin(t * 5.0) * 0.022);
           const ty = y0 - t * 0.46;
-          const tz = 0.27 + t * 0.06;
-          for (let w = -1; w <= 1; w++) {
-            addPt(tx + w * 0.018, ty, tz, 0, 0, 1, 238, 224, 230, "|", 0.33 + t * 0.04, 0.042, 0.36, 0.09 * t, side * 1.4);
-          }
+          const tz = 0.305 + t * 0.055;
+          addRibbonPt(tx - 0.014, ty, tz, 0, 0, 1, 240, 224, 232, "|", 0.33 + t * 0.03, 0.08 * t, side * 1.4);
+          addRibbonPt(tx + 0.014, ty, tz, 0, 0, 1, 240, 224, 232, "|", 0.33 + t * 0.03, 0.08 * t, side * 1.4);
         }
       }
     }
 
-    // 3. Зелёный стебель к каждому тюльпану
     function buildStem(tx, ty, tz, orderBase, seed) {
-      const steps = 16;
-      const cx = tx * 0.42;
-      const cy = lerp(-0.68, ty, 0.56);
-      const cz = tz * 0.42;
+      const steps = 12;
+      const cx = tx * 0.40;
+      const cy = lerp(WAIST_Y, ty, 0.56);
+      const cz = tz * 0.40;
       for (let i = 0; i <= steps; i++) {
         const t = i / steps;
         const it = 1 - t;
-        const x = it * it * 0 + 2 * it * t * cx + t * t * tx;
-        const y = it * it * -0.68 + 2 * it * t * cy + t * t * ty;
-        const z = it * it * 0 + 2 * it * t * cz + t * t * tz;
-        const shade = 0.35 + 0.45 * t;
-        for (let k = 0; k < 2; k++) {
-          const ox = (k === 0 ? -0.012 : 0.012);
-          addPt(x + ox, y, z, ox, 0, 0.8, lerp(28, 72, shade), lerp(74, 146, shade), lerp(38, 74, shade), "|", orderBase + t * 0.05, 0.045, 0.16, 0.32 * t, seed);
-        }
+        const x = 2 * it * t * cx + t * t * tx;
+        const y = it * it * WAIST_Y + 2 * it * t * cy + t * t * ty;
+        const z = 2 * it * t * cz + t * t * tz;
+        const shade = 0.38 + 0.48 * t;
+        addFoliagePt(x, y, z, 0, 0.2, 0.9, lerp(30, 82, shade), lerp(82, 162, shade), lerp(44, 82, shade), "|", orderBase + t * 0.05, 0.28 * t, seed, 0.16);
       }
     }
 
-    // 4. Широкие изогнутые листья тюльпана
     function buildTulipLeaf(ox, oy, oz, dx, dy, dz, len, wid, orderBase, seed) {
       const { up, right, fwd } = basisFromUp(dx, dy, dz);
-      const ns = 15, nu = 5;
+      const ns = 11, nu = 3;
       for (let i = 0; i <= ns; i++) {
         const s = i / ns;
         const hw = wid * Math.sin(Math.pow(s, 0.72) * Math.PI);
         const reach = len * s;
-        const arch = -0.26 * len * s * s;
+        const arch = -0.14 * len * s * s;
         for (let j = -nu; j <= nu; j++) {
           const u = j / nu;
-          const fold = 0.042 * len * Math.abs(u) * Math.sin(s * Math.PI);
+          const fold = 0.032 * len * Math.abs(u) * Math.sin(s * Math.PI);
           const lx = u * hw;
           const ly = reach + arch;
           const lz = fold;
           const x = ox + right[0] * lx + up[0] * ly + fwd[0] * lz;
           const y = oy + right[1] * lx + up[1] * ly + fwd[1] * lz;
           const z = oz + right[2] * lx + up[2] * ly + fwd[2] * lz;
-          const rib = (1 - Math.abs(u)) * 0.18;
-          const shade = clamp(0.28 + 0.56 * s + rib, 0, 1);
-          addPt(
+          const shade = clamp(0.32 + 0.50 * s + (1 - Math.abs(u)) * 0.18, 0, 1);
+          addFoliagePt(
             x, y, z,
-            fwd[0] * 0.78 + right[0] * (-u * 0.35),
-            fwd[1] * 0.78 + up[1] * 0.25,
-            fwd[2] * 0.78 + right[2] * (-u * 0.35),
-            lerp(24, 92, shade),
-            lerp(66, 162, shade),
-            lerp(42, 92, shade),
+            fwd[0] * 0.78 + right[0] * (-u * 0.3),
+            fwd[1] * 0.78 + up[1] * 0.28,
+            fwd[2] * 0.78 + right[2] * (-u * 0.3),
+            lerp(28, 102, shade),
+            lerp(78, 178, shade),
+            lerp(46, 98, shade),
             nextLeafChar(),
             orderBase + s * 0.06,
-            0.052,
-            0.26,
-            0.42 * s, seed
+            0.34 * s, seed, 0.24
           );
         }
       }
     }
 
-    // 5. Веточки эвкалипта с круглыми сизо-зелёными листиками
     function buildEucalyptus(ox, oy, oz, dx, dy, dz, len, orderBase, seed) {
       const { up, right, fwd } = basisFromUp(dx, dy, dz);
       const count = 6;
@@ -658,115 +1111,88 @@
         const sx = ox + up[0] * len * t;
         const sy = oy + up[1] * len * t;
         const sz = oz + up[2] * len * t;
-        addPt(sx, sy, sz, up[0], up[1], up[2], 66, 112, 96, "/", orderBase + t * 0.04, 0.045, 0.1, 0.45 * t, seed);
+        addFoliagePt(sx, sy, sz, up[0], up[1], up[2], 70, 122, 104, "/", orderBase + t * 0.04, 0.38 * t, seed, 0.12);
 
-        const lx0 = sx + right[0] * side * 0.095 + fwd[0] * 0.025;
-        const ly0 = sy + right[1] * side * 0.095 + fwd[1] * 0.025;
-        const lz0 = sz + right[2] * side * 0.095 + fwd[2] * 0.025;
-        const rad = 0.072 * (1.1 - t * 0.35);
-        for (let r = 0; r < 14; r++) {
-          const ang = (r / 14) * Math.PI * 2;
-          const rr = rad * (r < 5 ? 0.52 : 0.96);
-          addPt(
+        const lx0 = sx + right[0] * side * 0.078 + fwd[0] * 0.02;
+        const ly0 = sy + right[1] * side * 0.078 + fwd[1] * 0.02;
+        const lz0 = sz + right[2] * side * 0.078 + fwd[2] * 0.02;
+        const rad = 0.062 * (1.08 - t * 0.30);
+        for (let r = 0; r < 11; r++) {
+          const ang = (r / 11) * Math.PI * 2;
+          const rr = rad * (r < 4 ? 0.50 : 0.96);
+          addFoliagePt(
             lx0 + right[0] * Math.cos(ang) * rr + up[0] * Math.sin(ang) * rr,
             ly0 + right[1] * Math.cos(ang) * rr + up[1] * Math.sin(ang) * rr,
             lz0 + right[2] * Math.cos(ang) * rr + up[2] * Math.sin(ang) * rr,
             fwd[0], fwd[1] + 0.3, fwd[2],
-            lerp(74, 152, 0.4 + 0.5 * Math.sin(ang)),
-            lerp(118, 198, 0.4 + 0.5 * Math.sin(ang)),
-            lerp(108, 184, 0.4 + 0.5 * Math.sin(ang)),
+            lerp(78, 162, 0.4 + 0.5 * Math.sin(ang)),
+            lerp(132, 212, 0.4 + 0.5 * Math.sin(ang)),
+            lerp(116, 194, 0.4 + 0.5 * Math.sin(ang)),
             "o",
             orderBase + t * 0.05,
-            0.044,
-            0.22,
-            0.5 * t, seed
+            0.40 * t, seed, 0.22
           );
         }
       }
     }
 
-    // 6. Гипсофила (воздушные белые искорки между бутонами)
     function buildBabyBreath(ox, oy, oz, orderBase, seed) {
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + rand() * 0.5;
-        const r = 0.025 + rand() * 0.055;
-        addPt(
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 + rand() * 0.5;
+        const r = 0.02 + rand() * 0.048;
+        addFoliagePt(
           ox + r * Math.cos(a),
-          oy + (rand() - 0.5) * 0.05,
+          oy + (rand() - 0.5) * 0.045,
           oz + r * Math.sin(a),
           0, 0.9, 0.4,
-          250, 242, 244,
+          252, 244, 246,
           i % 2 === 0 ? "*" : "+",
           orderBase + rand() * 0.03,
-          0.038,
-          0.35,
-          0.45, seed
+          0.38, seed, 0.34
         );
       }
     }
 
-    // 4 нежные палитры тюльпанов
     const PALETTES = {
-      raspberry: {
-        base: [132, 20, 62],
-        mid:  [234, 58, 122],
-        rim:  [255, 196, 222]
-      },
-      peony: {
-        base: [168, 46, 90],
-        mid:  [252, 126, 170],
-        rim:  [255, 232, 242]
-      },
-      peach: {
-        base: [198, 86, 86],
-        mid:  [252, 170, 152],
-        rim:  [255, 242, 226]
-      },
-      ivory: {
-        base: [188, 148, 154],
-        mid:  [240, 224, 222],
-        rim:  [255, 212, 228]
-      }
+      raspberry: { base: [152, 14, 64],  mid: [255, 62, 136],  rim: [255, 220, 238] },
+      peony:     { base: [186, 52, 102], mid: [255, 142, 190], rim: [255, 242, 248] },
+      peach:     { base: [198, 72, 62],  mid: [255, 174, 138], rim: [255, 244, 224] },
+      ivory:     { base: [176, 138, 148],mid: [248, 230, 228], rim: [255, 248, 250] }
     };
 
-    // 7. Скульптурный тюльпан (6 перекрывающихся лепестков + тычинки + росинки)
     function buildTulip(ox, oy, oz, dx, dy, dz, size, openness, paletteKey, isHero, orderBase) {
       const seed = rand() * Math.PI * 2;
       buildStem(ox, oy, oz, orderBase - 0.14, seed);
 
       const pal = PALETTES[paletteKey];
       const { up, right, fwd } = basisFromUp(dx, dy, dz);
-      const ns = isHero ? 19 : 13;
-      const nu = isHero ? 10 : 7;
-      const spin = isHero ? 0.38 : rand() * Math.PI;
-      const stepWorld = size * (isHero ? 0.056 : 0.072);
-
-      // Разбиваем 9 фраз так, чтобы при зуме каждый тюльпан показывал разные слова
-      let localWordOffset = Math.floor(rand() * PHRASE_STREAM.length);
+      const ns = isHero ? 14 : 10;
+      const nu = isHero ? 6 : 4;
+      const spin = isHero ? 0.42 : rand() * Math.PI;
+      const stepWorld = size * (isHero ? 0.056 : 0.068);
+      const localWordOffset = Math.floor(rand() * PHRASE_STREAM.length);
 
       for (let p = 0; p < 6; p++) {
         const isInner = p % 2 === 1;
         const phi = spin + (p / 6) * Math.PI * 2;
-        const rBase = isInner ? 0.022 : 0.048;
+        const rBase = isInner ? 0.022 : 0.044;
 
         for (let i = 0; i <= ns; i++) {
           const s = i / ns;
-          const swell = Math.sin(Math.pow(s, 0.78) * Math.PI * 0.86);
-          const tipTurn = lerp(-0.15, 0.25, openness) * Math.pow(s, 2.3);
-          const baseFlare = (0.16 + 0.36 * openness) * s;
-          const rad = size * (rBase + 0.37 * swell * lerp(0.76, 1.04, openness) + baseFlare + tipTurn);
-          const height = size * (0.94 * s - 0.12 * openness * Math.pow(s, 2.5));
+          const swell = Math.sin(Math.pow(s, 0.72) * Math.PI * 0.90);
+          const cupFlare = lerp(0.06, 0.22, openness) * s;
+          const tipCurl = lerp(-0.10, 0.11, openness) * Math.pow(s, 2.4);
+          const rad = size * (rBase + 0.25 * swell + cupFlare + tipCurl);
+          const height = size * (0.96 * s - 0.10 * openness * Math.pow(s, 2.4));
 
-          // Угловая ширина лепестка: округлый пузатый бокал
-          const angHalf = (isInner ? 0.62 : 0.66) * Math.pow(Math.sin(Math.PI * s), 0.62) * (0.78 + 0.25 * s);
-          const rowStart = (localWordOffset + i * 9 + p * 17) % PHRASE_STREAM.length;
+          const angHalf = (isInner ? 0.60 : 0.64) * Math.pow(Math.sin(Math.PI * s), 0.62) * (0.80 + 0.22 * s);
+          const rowStart = (localWordOffset + i * 7 + p * 15) % PHRASE_STREAM.length;
 
           for (let j = 0; j <= nu * 2; j++) {
-            const u = j / nu - 1; // -1 .. 1
+            const u = j / nu - 1;
             const ang = phi + u * angHalf;
-            const midBulge = 0.048 * size * (1 - u * u) * Math.sin(s * Math.PI * 0.94);
-            const crinkle = isHero ? 0.015 * size * s * s * Math.sin(u * 4.2 + p * 1.8) : 0;
-            const petalR = rad + midBulge + crinkle;
+            const midBulge = 0.036 * size * (1 - u * u) * Math.sin(s * Math.PI * 0.94);
+            const petalR = rad + midBulge;
 
             const lx = Math.cos(ang) * petalR;
             const lz = Math.sin(ang) * petalR;
@@ -776,172 +1202,135 @@
             const y = oy + right[1] * lx + up[1] * ly + fwd[1] * lz;
             const z = oz + right[2] * lx + up[2] * ly + fwd[2] * lz;
 
-            // Внешняя нормаль лепестка
-            const nlx = Math.cos(ang) - Math.sin(ang) * u * 0.28;
-            const nlz = Math.sin(ang) + Math.cos(ang) * u * 0.28;
-            const nly = 0.30 - 0.54 * s * openness;
+            const nlx = Math.cos(ang) - Math.sin(ang) * u * 0.26;
+            const nlz = Math.sin(ang) + Math.cos(ang) * u * 0.26;
+            const nly = 0.34 - 0.42 * s * openness;
             const nx = right[0] * nlx + up[0] * nly + fwd[0] * nlz;
             const ny = right[1] * nlx + up[1] * nly + fwd[1] * nlz;
             const nz = right[2] * nlx + up[2] * nly + fwd[2] * nlz;
 
-            // Шелковистый градиент от чашечки к кайме + нежные прожилки
-            const baseMix = 1 - smoothstep(0.0, 0.30, s);
-            const rimMix = clamp(smoothstep(0.66, 0.98, s) + smoothstep(0.66, 0.98, Math.abs(u)) * 0.36, 0, 1);
-            const vein = Math.pow(Math.abs(Math.sin(u * 6.5)), 6) * 0.08 * (1 - Math.abs(u) * 0.3);
+            const baseMix = 1 - smoothstep(0.0, 0.28, s);
+            const rimMix = clamp(smoothstep(0.68, 0.98, s) + smoothstep(0.68, 0.98, Math.abs(u)) * 0.32, 0, 1);
             const innerShade = isInner ? 0.94 : 1.0;
 
             let cr = lerp(pal.mid[0], pal.base[0], baseMix);
             let cg = lerp(pal.mid[1], pal.base[1], baseMix);
             let cb = lerp(pal.mid[2], pal.base[2], baseMix);
 
-            cr = lerp(cr, pal.rim[0], rimMix * 0.85) * innerShade + vein * 24;
-            cg = lerp(cg, pal.rim[1], rimMix * 0.85) * innerShade + vein * 18;
-            cb = lerp(cb, pal.rim[2], rimMix * 0.85) * innerShade + vein * 22;
+            cr = lerp(cr, pal.rim[0], rimMix * 0.85) * innerShade;
+            cg = lerp(cg, pal.rim[1], rimMix * 0.85) * innerShade;
+            cb = lerp(cb, pal.rim[2], rimMix * 0.85) * innerShade;
 
-            // Чуть салатово-кремовое донце бутона
-            const calyx = (1 - smoothstep(0.0, 0.14, s));
-            cr = lerp(cr, 152, calyx * 0.45);
-            cg = lerp(cg, 186, calyx * 0.45);
-            cb = lerp(cb, 118, calyx * 0.38);
+            const calyx = 1 - smoothstep(0.0, 0.14, s);
+            cr = lerp(cr, 156, calyx * 0.42);
+            cg = lerp(cg, 198, calyx * 0.42);
+            cb = lerp(cb, 122, calyx * 0.36);
 
             const ch = PHRASE_STREAM[(rowStart + j) % PHRASE_STREAM.length];
+            addFlowerPt(x, y, z, nx, ny, nz, cr, cg, cb, ch, orderBase + s * 0.08 + (rand() - 0.5) * 0.01, stepWorld, isHero ? 0.26 : 0.18, 0.36, seed);
 
-            addPt(
-              x, y, z, nx, ny, nz,
-              cr, cg, cb,
-              ch,
-              orderBase + s * 0.09 + (rand() - 0.5) * 0.01,
-              stepWorld,
-              isHero ? 0.24 : 0.16,
-              0.42, seed
-            );
-
-            // Редкие капельки росы на кромке лепестков
-            if (s > 0.62 && s < 0.94 && Math.abs(u) > 0.45 && rand() > (isHero ? 0.975 : 0.992)) {
-              dewdrops.push({ x, y, z, phase: rand() * Math.PI * 2, sway: 0.42, seed });
+            if (s > 0.65 && s < 0.94 && Math.abs(u) > 0.42 && rand() > (isHero ? 0.972 : 0.990)) {
+              const [dxp, dyp, dzp] = tuckInsideWrap(x, y, z, 0.10);
+              dewdrops.push({ x: dxp, y: dyp, z: dzp, phase: rand() * Math.PI * 2, sway: 0.36, seed });
             }
           }
         }
       }
 
-      // Тычинки и пестик внутри раскрытых тюльпанов
-      if (openness >= 0.48) {
-        const stCount = 6;
-        for (let k = 0; k < stCount; k++) {
-          const ang = spin + (k / stCount) * Math.PI * 2 + 0.25;
+      if (openness >= 0.52) {
+        for (let k = 0; k < 6; k++) {
+          const ang = spin + (k / 6) * Math.PI * 2 + 0.25;
           const rdx = Math.cos(ang), rdz = Math.sin(ang);
-          for (let s = 0; s <= 5; s++) {
-            const t = s / 5;
-            const rad = size * (0.04 + 0.12 * t);
+          for (let s = 0; s <= 4; s++) {
+            const t = s / 4;
+            const rad = size * (0.03 + 0.11 * t);
             const h = size * (0.14 + 0.42 * t);
             const lx = rdx * rad, lz = rdz * rad, ly = h;
             const x = ox + right[0] * lx + up[0] * ly + fwd[0] * lz;
             const y = oy + right[1] * lx + up[1] * ly + fwd[1] * lz;
             const z = oz + right[2] * lx + up[2] * ly + fwd[2] * lz;
             const isTip = t > 0.72;
-            addPt(
+            addFlowerPt(
               x, y, z, up[0], up[1], up[2],
-              isTip ? 255 : 242, isTip ? 204 : 226, isTip ? 88 : 138,
+              isTip ? 255 : 246, isTip ? 210 : 228, isTip ? 92 : 140,
               isTip ? "✦" : ":",
-              orderBase + 0.08,
-              0.036, 0.35, 0.42, seed
+              orderBase + 0.08, 0.038, 0.35, 0.36, seed
             );
           }
         }
-        // Нежно-фисташковый пестик по центру
-        for (let s = 0; s <= 5; s++) {
-          const t = s / 5;
-          const ly = size * (0.12 + 0.40 * t);
-          addPt(
-            ox + up[0] * ly, oy + up[1] * ly, oz + up[2] * ly,
-            up[0], up[1], up[2],
-            148, 206, 122, "!",
-            orderBase + 0.08, 0.038, 0.25, 0.42, seed
-          );
+        for (let s = 0; s <= 4; s++) {
+          const t = s / 4;
+          const ly = size * (0.14 + 0.40 * t);
+          addFlowerPt(ox + up[0] * ly, oy + up[1] * ly, oz + up[2] * ly, up[0], up[1], up[2], 150, 212, 126, "!", orderBase + 0.08, 0.038, 0.26, 0.36, seed);
         }
       }
     }
 
-    // ---- Собираем весь букет! ----
     buildPaper();
     buildRibbon();
 
-    // Листья тюльпана вокруг композиции
     const leaves = [
-      [-0.78, 0.50, 0.22, -0.78, 0.62, 0.28, 0.72, 0.13],
-      [ 0.80, 0.52, 0.18,  0.78, 0.60, 0.24, 0.74, 0.13],
-      [-0.62, 0.36, 0.54, -0.62, 0.44, 0.68, 0.60, 0.12],
-      [ 0.64, 0.36, 0.50,  0.64, 0.44, 0.64, 0.58, 0.12],
-      [-0.34, 0.20, 0.70, -0.34, 0.22, 0.90, 0.50, 0.11],
-      [ 0.36, 0.20, 0.68,  0.38, 0.20, 0.88, 0.50, 0.11],
-      [-0.56, 0.76, -0.44,-0.46, 0.90, -0.36, 0.70, 0.13],
-      [ 0.56, 0.78, -0.42, 0.46, 0.88, -0.38, 0.70, 0.13],
-      [ 0.00, 0.84, -0.58, 0.02, 0.94, -0.38, 0.72, 0.13],
-      [-0.86, 0.60, -0.18,-0.82, 0.58, -0.22, 0.62, 0.12],
-      [ 0.86, 0.60, -0.16, 0.82, 0.56, -0.24, 0.62, 0.12],
-      [-0.12, 0.32, 0.68, -0.16, 0.20, 0.95, 0.42, 0.10],
-      [ 0.14, 0.30, 0.68,  0.16, 0.18, 0.95, 0.42, 0.10],
-      [ 0.00, 0.68,  0.22, 0.02, 0.96,  0.18, 0.56, 0.11]
+      [-0.44, 0.24,  0.14, -0.44, 0.84,  0.22, 0.62, 0.11],
+      [ 0.44, 0.24,  0.14,  0.44, 0.84,  0.22, 0.62, 0.11],
+      [-0.36, 0.12,  0.26, -0.38, 0.78,  0.40, 0.56, 0.10],
+      [ 0.36, 0.12,  0.26,  0.38, 0.78,  0.40, 0.56, 0.10],
+      [-0.18, 0.06,  0.26, -0.22, 0.72,  0.46, 0.50, 0.095],
+      [ 0.18, 0.06,  0.26,  0.22, 0.72,  0.46, 0.50, 0.095],
+      [-0.40, 0.40, -0.26, -0.34, 0.90, -0.18, 0.64, 0.11],
+      [ 0.40, 0.40, -0.26,  0.34, 0.90, -0.18, 0.64, 0.11],
+      [ 0.00, 0.44, -0.34,  0.00, 0.94, -0.20, 0.66, 0.11],
+      [ 0.00, 0.28,  0.14,  0.00, 0.95,  0.18, 0.58, 0.10]
     ];
     for (const [ox, oy, oz, dx, dy, dz, len, wid] of leaves) {
-      buildTulipLeaf(ox, oy, oz, dx, dy, dz, len, wid, 0.44 + rand() * 0.08, rand() * Math.PI * 2);
+      buildTulipLeaf(ox, oy, oz, dx, dy, dz, len, wid, 0.42 + rand() * 0.08, rand() * Math.PI * 2);
     }
 
-    // Веточки эвкалипта по краям
     const eucs = [
-      [-0.82, 0.58,  0.04, -0.68, 0.72,  0.12, 0.76],
-      [ 0.84, 0.58,  0.02,  0.70, 0.70,  0.10, 0.78],
-      [-0.64, 0.72, -0.34, -0.52, 0.84, -0.28, 0.74],
-      [ 0.64, 0.72, -0.32,  0.54, 0.82, -0.28, 0.72],
-      [-0.42, 0.38,  0.56, -0.50, 0.52,  0.66, 0.54],
-      [ 0.44, 0.38,  0.56,  0.52, 0.50,  0.66, 0.54]
+      [-0.56, 0.42, -0.06, -0.38, 0.92,  0.04, 0.64],
+      [ 0.56, 0.42, -0.06,  0.38, 0.92,  0.04, 0.64],
+      [-0.44, 0.52, -0.28, -0.28, 0.94, -0.12, 0.64],
+      [ 0.44, 0.52, -0.28,  0.28, 0.94, -0.12, 0.64],
+      [-0.18, 0.54, -0.44, -0.12, 0.96, -0.16, 0.62],
+      [ 0.18, 0.54, -0.44,  0.12, 0.96, -0.16, 0.62]
     ];
     for (const [ox, oy, oz, dx, dy, dz, len] of eucs) {
-      buildEucalyptus(ox, oy, oz, dx, dy, dz, len, 0.48 + rand() * 0.08, rand() * Math.PI * 2);
+      buildEucalyptus(ox, oy, oz, dx, dy, dz, len, 0.46 + rand() * 0.08, rand() * Math.PI * 2);
     }
 
-    // 15 тюльпанов (3 крупных героя спереди + гармоничный купол)
-    const HERO_TULIP = { x: 0.00, y: 0.54, z: 0.56 };
+    const HERO_TULIP = { x: 0.00, y: 0.36, z: 0.32 };
     const tulipSpecs = [
-      // Герои спереди (раскрытые, высокая детализация)
-      [HERO_TULIP.x, HERO_TULIP.y, HERO_TULIP.z,  0.02, 0.56,  0.83, 0.50, 0.88, "peony",     true,  0.72],
-      [-0.44, 0.48, 0.46,                        -0.44, 0.48,  0.76, 0.45, 0.78, "raspberry", true,  0.68],
-      [ 0.45, 0.50, 0.44,                         0.46, 0.50,  0.74, 0.45, 0.74, "peach",     true,  0.70],
-      // Нижние акценты
-      [-0.22, 0.28, 0.68,                        -0.22, 0.26,  0.94, 0.39, 0.62, "ivory",     false, 0.62],
-      [ 0.24, 0.28, 0.66,                         0.26, 0.24,  0.94, 0.40, 0.58, "raspberry", false, 0.63],
-      // Средний ряд
-      [-0.76, 0.66, 0.16,                        -0.68, 0.62,  0.38, 0.42, 0.64, "peach",     false, 0.64],
-      [ 0.76, 0.68, 0.14,                         0.68, 0.64,  0.36, 0.42, 0.60, "peony",     false, 0.65],
-      [-0.32, 0.86, 0.20,                        -0.28, 0.84,  0.46, 0.44, 0.70, "ivory",     false, 0.73],
-      [ 0.32, 0.88, 0.18,                         0.28, 0.86,  0.44, 0.44, 0.68, "raspberry", false, 0.74],
-      // Макушка
-      [ 0.00, 1.06, -0.02,                        0.00, 0.98,  0.22, 0.47, 0.72, "raspberry", false, 0.78],
-      // Задний ярус (букет красивый со всех 360°!)
-      [-0.56, 0.98, -0.22,                       -0.46, 0.88, -0.10, 0.42, 0.54, "peony",     false, 0.69],
-      [ 0.56, 0.96, -0.24,                        0.46, 0.88, -0.12, 0.42, 0.52, "ivory",     false, 0.70],
-      [-0.30, 0.92, -0.50,                       -0.26, 0.78, -0.58, 0.40, 0.48, "peach",     false, 0.66],
-      [ 0.30, 0.90, -0.50,                        0.26, 0.78, -0.58, 0.40, 0.46, "peony",     false, 0.67],
-      [ 0.00, 0.74, -0.60,                        0.00, 0.62, -0.78, 0.40, 0.56, "raspberry", false, 0.64]
+      [HERO_TULIP.x, HERO_TULIP.y, HERO_TULIP.z,  0.02, 0.68,  0.73, 0.46, 0.86, "peony",     true,  0.70],
+      [-0.42, 0.46, 0.18,                        -0.38, 0.78,  0.50, 0.42, 0.76, "raspberry", true,  0.66],
+      [ 0.42, 0.46, 0.18,                         0.38, 0.78,  0.50, 0.42, 0.72, "peach",     true,  0.68],
+      [-0.24, 0.24, 0.34,                        -0.22, 0.72,  0.66, 0.39, 0.62, "ivory",     false, 0.60],
+      [ 0.24, 0.24, 0.34,                         0.22, 0.72,  0.66, 0.39, 0.58, "raspberry", false, 0.61],
+      [-0.56, 0.64, -0.06,                       -0.42, 0.84,  0.34, 0.40, 0.62, "peach",     false, 0.64],
+      [ 0.56, 0.64, -0.06,                        0.42, 0.84,  0.34, 0.40, 0.60, "peony",     false, 0.65],
+      [-0.26, 0.62, 0.10,                        -0.20, 0.90,  0.38, 0.42, 0.68, "ivory",     false, 0.72],
+      [ 0.26, 0.62, 0.10,                         0.20, 0.90,  0.38, 0.42, 0.66, "raspberry", false, 0.73],
+      [ 0.00, 0.80, -0.06,                        0.00, 0.97,  0.22, 0.44, 0.72, "raspberry", false, 0.78],
+      [-0.42, 0.76, -0.26,                       -0.28, 0.92,  0.26, 0.40, 0.56, "peony",     false, 0.68],
+      [ 0.42, 0.76, -0.26,                        0.28, 0.92,  0.26, 0.40, 0.54, "ivory",     false, 0.69],
+      [-0.20, 0.78, -0.42,                       -0.14, 0.95,  0.26, 0.39, 0.52, "peach",     false, 0.66],
+      [ 0.20, 0.78, -0.42,                        0.14, 0.95,  0.26, 0.39, 0.52, "peony",     false, 0.67],
+      [ 0.00, 0.66, -0.44,                        0.00, 0.92,  0.38, 0.39, 0.58, "raspberry", false, 0.64]
     ];
     for (const spec of tulipSpecs) {
       buildTulip(...spec);
     }
 
-    // Гипсофила для воздушности
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 18; i++) {
       const a = rand() * Math.PI * 2;
-      const rr = 0.24 + rand() * 0.78;
-      buildBabyBreath(Math.cos(a) * rr, 0.50 + rand() * 0.68, Math.sin(a) * rr * 0.85, 0.82, rand() * Math.PI * 2);
+      const rr = 0.16 + rand() * 0.48;
+      buildBabyBreath(Math.cos(a) * rr, 0.46 + rand() * 0.50, Math.sin(a) * rr * 0.78, 0.82, rand() * Math.PI * 2);
     }
 
-    // Синяя бабочка Морфо (оживает и садится прямо на букет)
     const butterflyPts = [];
     for (let side = -1; side <= 1; side += 2) {
-      for (let i = 0; i < 115; i++) {
+      for (let i = 0; i < 105; i++) {
         const u = Math.sqrt(rand());
         const ang = lerp(-0.22, 1.08, rand());
-        const span = 0.24 * (0.72 + 0.36 * Math.sin(ang * 1.6));
+        const span = 0.22 * (0.72 + 0.36 * Math.sin(ang * 1.6));
         const wx = side * (0.015 + u * span * Math.cos(ang * 0.45));
         const wy = u * span * Math.sin(ang) * 0.78 + 0.02;
         const rim = u > 0.84;
@@ -953,10 +1342,10 @@
           ch: nextWingChar()
         });
       }
-      for (let i = 0; i < 72; i++) {
+      for (let i = 0; i < 66; i++) {
         const u = Math.sqrt(rand());
         const ang = lerp(-1.18, -0.15, rand());
-        const span = 0.165;
+        const span = 0.155;
         const wx = side * (0.012 + u * span * Math.cos(ang * 0.5));
         const wy = u * span * Math.sin(ang) * 0.92;
         const rim = u > 0.82;
@@ -969,14 +1358,13 @@
         });
       }
     }
-    for (let i = 0; i <= 7; i++) {
-      butterflyPts.push({ side: 0, x: 0, y: (i / 7 - 0.5) * 0.16, z: 0.01, r: 28, g: 34, b: 60, ch: "|" });
+    for (let i = 0; i <= 6; i++) {
+      butterflyPts.push({ side: 0, x: 0, y: (i / 6 - 0.5) * 0.15, z: 0.01, r: 28, g: 34, b: 60, ch: "|" });
     }
 
-    // Парящие фоновые лепестки и золотая пыльца
     const floaters = [];
-    for (let i = 0; i < 28; i++) {
-      const isPetal = i < 12;
+    for (let i = 0; i < 24; i++) {
+      const isPetal = i < 10;
       floaters.push({
         isPetal,
         xNorm: rand(),
@@ -984,31 +1372,31 @@
         speed: isPetal ? 0.018 + rand() * 0.022 : -(0.008 + rand() * 0.016),
         drift: 0.015 + rand() * 0.025,
         phase: rand() * Math.PI * 2,
-        size: isPetal ? 11 + rand() * 6 : 1 + rand() * 1.4,
+        size: isPetal ? 11 + rand() * 5 : 1 + rand() * 1.4,
         ch: isPetal ? (rand() > 0.5 ? "✿" : "~") : "·",
         color: isPetal
-          ? `rgba(${248 + ((rand() * 7) | 0)}, ${150 + ((rand() * 55) | 0)}, ${186 + ((rand() * 40) | 0)}, ${(0.28 + rand() * 0.32).toFixed(2)})`
-          : `rgba(255, 224, 178, ${(0.18 + rand() * 0.35).toFixed(2)})`
+          ? `rgba(${248 + ((rand() * 7) | 0)}, ${150 + ((rand() * 55) | 0)}, ${186 + ((rand() * 40) | 0)}, ${(0.24 + rand() * 0.28).toFixed(2)})`
+          : `rgba(255, 224, 178, ${(0.18 + rand() * 0.30).toFixed(2)})`
       });
     }
 
     // ================== CANVAS И Z-БУФЕР ==================
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d", { alpha: false });
-    const MONO = 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace';
+    const MONO = 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
 
     let W = 0, H = 0, DPR = 1;
     let cellW = 6, cellH = 7, cols = 0, rows = 0;
     let zbuf, idxBuf, colorR, colorG, colorB, alphaBuf, charBuf;
     let codeVisible = true;
-    let curPanelH = 0, targetPanelH = 0;
+    let curBottomReserve = 0, targetBottomReserve = 0;
 
     function allocBuffers() {
-      cols = Math.max(42, Math.floor(W / cellW));
-      rows = Math.max(42, Math.floor(H / cellH));
+      cols = Math.max(44, Math.floor(W / cellW));
+      rows = Math.max(44, Math.floor(H / cellH));
       const len = cols * rows;
       zbuf = new Float32Array(len);
-      idxBuf = new Uint8Array(len); // 0=пусто, 1=букет, 2=бабочка, 3=фоновая заливка при зуме
+      idxBuf = new Uint8Array(len);
       colorR = new Uint8Array(len);
       colorG = new Uint8Array(len);
       colorB = new Uint8Array(len);
@@ -1017,10 +1405,16 @@
     }
 
     function updatePanelLayout() {
-      targetPanelH = codeVisible ? clamp(H * 0.22, 138, 196) : 0;
-      const bottomBase = Math.max(targetPanelH, 8);
-      phraseBanner.style.bottom = (bottomBase + (codeVisible ? 12 : 22)) + "px";
-      hintEl.style.bottom = (bottomBase + (codeVisible ? 36 : 46)) + "px";
+      const codeH = codeVisible
+        ? (codePanel.getBoundingClientRect().height || clamp(H * 0.20, 124, 178))
+        : 0;
+      bottomOverlay.style.bottom = codeH + "px";
+      bottomOverlay.style.paddingBottom = codeVisible
+        ? "8px"
+        : "max(14px, env(safe-area-inset-bottom) + 10px)";
+
+      const overlayH = bottomOverlay.getBoundingClientRect().height || 82;
+      targetBottomReserve = codeH + overlayH;
     }
 
     function resize() {
@@ -1033,33 +1427,31 @@
       canvas.style.height = H + "px";
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-      cellW = clamp(Math.min(W / 74, H / 108), 4.8, 7.6);
+      cellW = clamp(Math.min(W / 76, H / 110), 4.6, 7.2);
       cellH = cellW * 1.14;
       allocBuffers();
       updatePanelLayout();
-      if (curPanelH === 0 && codeVisible) curPanelH = targetPanelH;
+      if (curBottomReserve === 0) curBottomReserve = targetBottomReserve;
     }
 
-    // ================== ЖЕСТЫ: ВРАЩЕНИЕ, ПИНЧ-ЗУМ, ПАНОРАМА ==================
+    // ================== ЖЕСТЫ ==================
     let startTime = performance.now();
     let userInteracted = false;
 
     let userZoom = 1, targetUserZoom = 1;
     let rotY = 0, targetRotY = 0, velRotY = 0;
-    let pitch = 0.20, targetPitch = 0.20;
+    let pitch = 0.22, targetPitch = 0.22;
     let panX = 0, targetPanX = 0;
     let panY = 0, targetPanY = 0;
 
-    const MIN_ZOOM = 0.58, MAX_ZOOM = 4.2;
+    const MIN_ZOOM = 0.60, MAX_ZOOM = 4.2;
     const activePointers = new Map();
     let pinchStartDist = 0, pinchStartZoom = 1;
     let prevMidX = 0, prevMidY = 0;
     let isDraggingOne = false;
     let lastSingleX = 0, lastSingleY = 0;
 
-    function syncZoomUI() {
-      btnReset.textContent = Math.round(targetUserZoom * 100) + "%";
-    }
+    const syncZoomUI = () => { btnReset.textContent = Math.round(targetUserZoom * 100) + "%"; };
 
     function clampPan() {
       const limX = Math.max(90, W * 0.48 * Math.max(0.5, targetUserZoom - 0.35));
@@ -1082,7 +1474,6 @@
     canvas.addEventListener("pointerdown", e => {
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
       if (activePointers.size === 1) {
         isDraggingOne = true;
         lastSingleX = e.clientX;
@@ -1102,7 +1493,6 @@
     canvas.addEventListener("pointermove", e => {
       if (!activePointers.has(e.pointerId)) return;
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
       if (activePointers.size === 1 && isDraggingOne) {
         const dx = e.clientX - lastSingleX;
         const dy = e.clientY - lastSingleY;
@@ -1111,7 +1501,7 @@
         if (Math.abs(dx) + Math.abs(dy) > 0.5) userInteracted = true;
         targetRotY += dx * 0.0085;
         velRotY = dx * 0.006;
-        targetPitch = clamp(targetPitch + dy * 0.0058, -0.52, 0.72);
+        targetPitch = clamp(targetPitch + dy * 0.0058, -0.45, 0.78);
       } else if (activePointers.size === 2) {
         userInteracted = true;
         const m = getPairMetrics();
@@ -1141,7 +1531,6 @@
     canvas.addEventListener("pointerup", endPointer);
     canvas.addEventListener("pointercancel", endPointer);
 
-    // Зум колёсиком мыши (для ПК)
     canvas.addEventListener("wheel", e => {
       e.preventDefault();
       userInteracted = true;
@@ -1151,7 +1540,6 @@
       syncZoomUI();
     }, { passive: false });
 
-    // Кнопки управления
     btnZoomIn.addEventListener("click", () => {
       haptic("light");
       userInteracted = true;
@@ -1174,7 +1562,7 @@
       targetPanX = 0;
       targetPanY = 0;
       targetRotY = 0;
-      targetPitch = 0.20;
+      targetPitch = 0.22;
       velRotY = 0;
       syncZoomUI();
     });
@@ -1195,77 +1583,81 @@
       targetPanX = 0; panX = 0;
       targetPanY = 0; panY = 0;
       targetRotY = 0; rotY = 0; velRotY = 0;
-      targetPitch = 0.20; pitch = 0.20;
+      targetPitch = 0.22; pitch = 0.22;
       activeCodeIdx = -1;
       lastPhraseIdx = -1;
-      phraseBanner.classList.remove("show");
+      replyOverrideUntil = 0;
+      phraseBanner.classList.remove("show", "reply");
       hintEl.classList.remove("show");
       syncZoomUI();
     });
 
-    // ================== ПОЛЕТ БАБОЧКИ ==================
+    // ================== ПОЛЁТ БАБОЧКИ ==================
     function getButterflyPose(t) {
       if (t < 4.5) {
         const u = t / 4.5;
         const ang = -1.6 + u * Math.PI * 1.55;
         return {
-          x: Math.cos(ang) * lerp(1.42, 0.56, u),
-          y: lerp(0.12, 1.26, easeInOutCubic(u)) + Math.sin(t * 4.2) * 0.14,
-          z: Math.sin(ang) * 0.96 + 0.18,
+          x: Math.cos(ang) * lerp(1.38, 0.48, u),
+          y: lerp(0.18, 1.18, easeInOutCubic(u)) + Math.sin(t * 4.2) * 0.12,
+          z: Math.sin(ang) * 0.90 + 0.22,
           yaw: ang + Math.PI * 0.5,
           flap: Math.sin(t * 17.5) * 0.96,
-          scale: 1.0
+          scale: 0.95
         };
       } else if (t < 11.4) {
-        // Сидит на кромке главного тюльпана и дышит крыльями
         return {
-          x: 0.30 + Math.sin(t * 0.7) * 0.025,
-          y: 1.12 + Math.cos(t * 1.1) * 0.02,
-          z: 0.44,
-          yaw: -0.42 + Math.sin(t * 0.55) * 0.14,
+          x: 0.24 + Math.sin(t * 0.7) * 0.025,
+          y: 0.98 + Math.cos(t * 1.1) * 0.02,
+          z: 0.28,
+          yaw: -0.35 + Math.sin(t * 0.55) * 0.14,
           flap: 0.24 + Math.sin(t * 3.8) * 0.40,
-          scale: 0.95
+          scale: 0.90
         };
       } else {
         const u = t - 11.4;
-        const ang = 0.5 + u * 0.82;
-        const rad = 0.46 + 0.42 * Math.sin(clamp(u / 3.4, 0, 1) * Math.PI * 0.5);
+        const ang = 0.5 + u * 0.80;
+        const rad = 0.42 + 0.36 * Math.sin(clamp(u / 3.4, 0, 1) * Math.PI * 0.5);
         return {
           x: Math.cos(ang) * rad,
-          y: 1.22 + Math.sin(u * 1.7) * 0.18,
-          z: Math.sin(ang) * rad * 0.82 + 0.16,
+          y: 1.16 + Math.sin(u * 1.7) * 0.14,
+          z: Math.sin(ang) * rad * 0.76 + 0.20,
           yaw: -ang + 0.75,
           flap: Math.sin(t * 15.2) * 0.94,
-          scale: 1.0
+          scale: 0.95
         };
       }
     }
 
-    // Ротация тёплых фраз
     let lastPhraseIdx = -1;
-    function updatePhraseBanner(t) {
-      if (t < 4.6) {
+    function updatePhraseBanner(t, now) {
+      if (now < replyOverrideUntil) return;
+      phraseBanner.classList.remove("reply");
+      if (t < 4.5) {
         phraseBanner.classList.remove("show");
         return;
       }
-      const pIdx = Math.floor(((t - 4.6) * 1000) / CONFIG.phraseIntervalMs) % CONFIG.phrases.length;
+      const pIdx = Math.floor(((t - 4.5) * 1000) / CONFIG.phraseIntervalMs) % CONFIG.phrases.length;
       if (pIdx !== lastPhraseIdx) {
         lastPhraseIdx = pIdx;
         phraseBanner.classList.remove("show");
         setTimeout(() => {
+          if (performance.now() < replyOverrideUntil) return;
           phraseBanner.textContent = CONFIG.phrases[pIdx];
           phraseBanner.classList.add("show");
-        }, 220);
+        }, 200);
       }
     }
 
     // ================== ГЛАВНЫЙ ЦИКЛ ==================
     let autoBlend = 1.0;
+    let lastFrameTime = performance.now();
 
     function render(now) {
+      const dt = clamp((now - lastFrameTime) / 1000, 0.001, 0.05);
+      lastFrameTime = now;
       const t = (now - startTime) / 1000;
 
-      // Плавная инерция вращения после отпускания пальца
       if (!isDraggingOne && activePointers.size === 0 && Math.abs(velRotY) > 0.0001) {
         targetRotY += velRotY;
         velRotY *= 0.92;
@@ -1276,71 +1668,78 @@
       pitch = lerp(pitch, targetPitch, 0.16);
       panX = lerp(panX, targetPanX, 0.16);
       panY = lerp(panY, targetPanY, 0.16);
-      curPanelH = lerp(curPanelH, targetPanelH, 0.16);
+      curBottomReserve = lerp(curBottomReserve, targetBottomReserve, 0.16);
       autoBlend = lerp(autoBlend, userInteracted ? 0.0 : 1.0, 0.08);
+      actionPulse = Math.max(0, actionPulse - dt * 1.45);
 
-      const sceneH = Math.max(180, H - curPanelH);
+      const topReserve = 58;
+      const sceneH = Math.max(170, H - curBottomReserve - topReserve);
       const centerX = W * 0.5;
-      const centerY = sceneH * 0.525;
+      const centerY = topReserve + sceneH * 0.52;
 
-      // Фон: мягкий бархатный градиент-ореол
-      const bg = ctx.createRadialGradient(centerX, centerY * 0.92, 10, centerX, centerY, Math.max(W, H) * 0.72);
-      bg.addColorStop(0, "#1c0a16");
-      bg.addColorStop(0.52, "#0b050d");
+      const bg = ctx.createRadialGradient(centerX, centerY * 0.96, 10, centerX, centerY, Math.max(W, H) * 0.72);
+      bg.addColorStop(0, "#1d0a17");
+      bg.addColorStop(0.55, "#0b050d");
       bg.addColorStop(1, "#050207");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Парящие фоновые лепестки и пыльца
+      // Тёплая вспышка фона при нажатии кнопок
+      if (actionPulse > 0.01) {
+        const [gr, gg, gb] = actionGlow;
+        const pGrad = ctx.createRadialGradient(centerX, centerY, 12, centerX, centerY, Math.max(W, H) * 0.58);
+        pGrad.addColorStop(0, `rgba(${gr},${gg},${gb},${(actionPulse * 0.24).toFixed(3)})`);
+        pGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Парящие лепестки и пыльца
       for (let i = 0; i < floaters.length; i++) {
         const fl = floaters[i];
         let yy = (fl.yNorm + t * fl.speed) % 1;
         if (yy < 0) yy += 1;
         const xx = fl.xNorm + Math.sin(t * 0.65 + fl.phase) * fl.drift;
-        const fx = xx * W;
-        const fy = yy * H;
         ctx.fillStyle = fl.color;
         if (fl.isPetal) {
           ctx.font = `400 ${fl.size.toFixed(0)}px ${MONO}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(fl.ch, fx, fy);
+          ctx.fillText(fl.ch, xx * W, yy * H);
         } else {
-          ctx.fillRect(fx, fy, fl.size, fl.size);
+          ctx.fillRect(xx * W, yy * H, fl.size, fl.size);
         }
       }
 
-      // Таймлайн камеры и сборки
-      const buildProg = clamp(t / 4.0, 0, 1.35);
-      const baseFocal = Math.min(sceneH * 0.98, W * 1.52);
-      const camDist = Math.max(4.45, baseFocal / Math.min((sceneH * 0.76) / 3.28, (W * 0.90) / 2.68));
+      const buildProg = clamp(t / 3.9, 0, 1.35);
+      const baseFocal = Math.min(sceneH * 0.98, W * 1.48);
+      const camDist = Math.max(4.65, baseFocal / Math.min((sceneH * 0.78) / 3.25, (W * 0.86) / 2.85));
 
-      // Авто-наезд на главный тюльпан (6.2 -> 9.4 -> 12.6), плавно уступает жестам пользователя
       const zoomIn = easeInOutCubic(clamp((t - 6.2) / 3.0, 0, 1));
       const zoomOut = easeInOutCubic(clamp((t - 10.6) / 2.6, 0, 1));
       const autoZ = zoomIn * (1 - zoomOut) * autoBlend;
 
       const camTX = lerp(0, HERO_TULIP.x, autoZ);
-      const camTY = lerp(-0.16, HERO_TULIP.y + 0.12, autoZ);
-      const camTZ = lerp(0, HERO_TULIP.z - 0.12, autoZ);
+      const camTY = lerp(-0.08, HERO_TULIP.y + 0.14, autoZ);
+      const camTZ = lerp(0, HERO_TULIP.z - 0.10, autoZ);
 
       let autoRotY = 0;
       if (t < 4.2) {
-        autoRotY = lerp(-0.46, 0.24, easeInOutCubic(t / 4.2));
+        autoRotY = lerp(-0.40, 0.20, easeInOutCubic(t / 4.2));
       } else if (t < 6.2) {
-        autoRotY = lerp(0.24, -0.10, easeInOutCubic((t - 4.2) / 2.0));
+        autoRotY = lerp(0.20, -0.08, easeInOutCubic((t - 4.2) / 2.0));
       } else {
-        autoRotY = Math.sin((t - 6.2) * 0.44) * (0.48 - 0.30 * autoZ);
+        autoRotY = Math.sin((t - 6.2) * 0.42) * (0.40 - 0.24 * autoZ);
       }
 
+      const pulseZoom = 1 + Math.sin(actionPulse * Math.PI) * actionZoomBump;
       const finalRotY = autoRotY * autoBlend + rotY;
-      const finalPitch = lerp(pitch, 0.12, autoZ);
-      const totalZoom = (1 + autoZ * 1.12) * userZoom;
+      const finalPitch = lerp(pitch, 0.16, autoZ);
+      const totalZoom = (1 + autoZ * 0.88) * userZoom * pulseZoom;
       const effectiveFocal = baseFocal * totalZoom;
 
-      // UI синхронизация
-      if (t > 4.6) hintEl.classList.add("show");
-      updatePhraseBanner(t);
+      if (t > 4.4) hintEl.classList.add("show");
+      updatePhraseBanner(t, now);
 
       let lineIdx = 0;
       if (t < 1.2) lineIdx = Math.floor((t / 1.2) * 7);
@@ -1352,19 +1751,18 @@
       else lineIdx = 18 + (Math.floor(t / 3) % 2);
       setActiveLine(lineIdx);
 
-      // Очистка Z-буфера
       zbuf.fill(1e9);
       idxBuf.fill(0);
 
       const cy = Math.cos(finalRotY), sy = Math.sin(finalRotY);
       const cp = Math.cos(finalPitch), sp = Math.sin(finalPitch);
-      const lx = -0.34, ly = 0.66, lz = 0.66;
+      const lx = -0.32, ly = 0.68, lz = 0.66;
       const scatterFront = buildProg < 1.28;
       const breezeOn = smoothstep(3.2, 5.0, t);
-      const breezeX = Math.sin(t * 1.15) * 0.024 * breezeOn;
-      const breezeZ = Math.cos(t * 0.85) * 0.018 * breezeOn;
+      const breezeX = Math.sin(t * 1.15) * 0.020 * breezeOn;
+      const breezeZ = Math.cos(t * 0.85) * 0.015 * breezeOn;
+      const allowGapFill = totalZoom > 1.25;
 
-      // Проекция букета
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         let px = p.x, py = p.y, pz = p.z;
@@ -1382,9 +1780,9 @@
           if (delta < 0) {
             const sc = -delta / 0.24;
             const sc2 = sc * sc;
-            px += p.sx * sc2 * 1.35;
-            py += p.sy * sc2 * 1.05;
-            pz += p.sz * sc2 * 1.35;
+            px += p.sx * sc2 * 1.25;
+            py += p.sy * sc2 * 0.95;
+            pz += p.sz * sc2 * 1.25;
             alphaMul = clamp(1 - sc * 0.78, 0.20, 1);
           }
         }
@@ -1432,27 +1830,25 @@
           colorB[cellIdx] = cb;
           alphaBuf[cellIdx] = alphaMul;
           charBuf[cellIdx] = p.ch;
-          idxBuf[cellIdx] = 1;
+          idxBuf[cellIdx] = p.kind;
 
-          // При сильном зуме мягко заполняем соседние пустые клетки без дублирования букв
-          const pxStep = p.step * scale;
-          if (pxStep > cellW * 0.92) {
-            const span = pxStep > cellW * 1.8 ? 2 : 1;
-            const fillDepth = depth + 0.018;
-            for (let dr = 0; dr <= span; dr++) {
+          if (allowGapFill && p.step * scale > cellW * 1.15) {
+            const fillDepth = depth + 0.045;
+            for (let dr = 0; dr <= 1; dr++) {
               const nr = row + dr;
               if (nr >= rows) continue;
-              for (let dc = 0; dc <= span; dc++) {
+              for (let dc = 0; dc <= 1; dc++) {
                 if (dr === 0 && dc === 0) continue;
                 const nc = col + dc;
                 if (nc >= cols) continue;
                 const ni = nr * cols + nc;
+                if (idxBuf[ni] !== 0 && idxBuf[ni] !== 3 && Math.abs(zbuf[ni] - depth) < 0.16) continue;
                 if (fillDepth < zbuf[ni]) {
                   zbuf[ni] = fillDepth;
                   colorR[ni] = cr;
                   colorG[ni] = cg;
                   colorB[ni] = cb;
-                  alphaBuf[ni] = alphaMul * 0.86;
+                  alphaBuf[ni] = alphaMul * (p.kind === 4 ? 0.58 : 0.85);
                   idxBuf[ni] = 3;
                 }
               }
@@ -1461,7 +1857,7 @@
         }
       }
 
-      // Проекция синей бабочки Морфо
+      // Бабочка Морфо
       const bp = getButterflyPose(t);
       const bCosY = Math.cos(bp.yaw), bSinY = Math.sin(bp.yaw);
       const fCos = Math.cos(bp.flap), fSin = Math.sin(bp.flap);
@@ -1503,14 +1899,13 @@
         }
       }
 
-      // Отрисовка сетки ASCII
-      const fontSize = Math.max(5.5, cellH * 1.02);
+      const fontSize = Math.max(5.4, cellH * 1.02);
       ctx.font = `700 ${fontSize.toFixed(1)}px ${MONO}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      const tw = cellW + 0.6;
-      const th = cellH + 0.6;
+      const tw = cellW + 0.5;
+      const th = cellH + 0.5;
 
       for (let r = 0; r < rows; r++) {
         const py = r * cellH + cellH * 0.5;
@@ -1524,22 +1919,25 @@
           const cr = colorR[i], cg = colorG[i], cb = colorB[i];
           const ta = alphaBuf[i];
 
-          // Подложка клетки создаёт бархатный 3D-объём
-          const bgA = kind === 2 ? 0.38 : kind === 3 ? 0.30 * ta : 0.27 * ta;
+          let bgA = 0.36 * ta;
+          if (kind === 4) bgA = 0.17 * ta;
+          else if (kind === 2) bgA = 0.42;
+          else if (kind === 3) bgA = 0.22 * ta;
+
           ctx.fillStyle = `rgba(${cr},${cg},${cb},${bgA.toFixed(2)})`;
           ctx.fillRect(px - tw * 0.5, py - th * 0.5, tw, th);
 
-          // Чёткий символ (только для основных точек)
           if (kind !== 3 && charBuf[i] !== " ") {
-            ctx.fillStyle = `rgb(${Math.min(255, cr + 26)},${Math.min(255, cg + 24)},${Math.min(255, cb + 26)})`;
+            const boost = kind === 4 ? 14 : 32;
+            ctx.fillStyle = `rgb(${Math.min(255, cr + boost)},${Math.min(255, cg + boost - 2)},${Math.min(255, cb + boost)})`;
             ctx.fillText(charBuf[i], px, py + 0.25);
           }
         }
       }
 
-      // Мерцающие капельки росы на бутонах
-      if (buildProg > 0.92) {
-        const dewVis = smoothstep(0.92, 1.15, buildProg);
+      // Капельки росы
+      if (buildProg > 0.90) {
+        const dewVis = smoothstep(0.90, 1.15, buildProg);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         for (let i = 0; i < dewdrops.length; i++) {
@@ -1567,11 +1965,36 @@
           if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
           if (depth > zbuf[row * cols + col] + 0.16) continue;
 
-          const sz = Math.min(18, (6 + bright * 6) * Math.min(1.6, totalZoom));
+          const sz = Math.min(18, (6 + bright * 6) * Math.min(1.5, totalZoom));
           ctx.font = `700 ${sz.toFixed(1)}px ${MONO}`;
-          ctx.fillStyle = `rgba(255, 250, 255, ${(bright * 0.9).toFixed(2)})`;
+          ctx.fillStyle = `rgba(255, 250, 255, ${(bright * 0.92).toFixed(2)})`;
           ctx.fillText("✦", sx, syScr);
         }
+      }
+
+      // Летящие реакции от нажатий кнопок
+      if (bursts.length > 0) {
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.age += dt;
+          if (b.age >= b.life) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          const u = b.age / b.life;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vy += 120 * dt; // лёгкое торможение и зависание
+          const wobble = Math.sin(b.age * 6.5 + b.wobblePhase) * b.wobbleAmp * u;
+          const fade = 1 - smoothstep(0.55, 1.0, u);
+          const popScale = Math.min(1, u * 6.5) * (0.85 + 0.25 * (1 - u));
+          ctx.globalAlpha = fade;
+          ctx.font = `${(b.size * popScale).toFixed(1)}px -apple-system, BlinkMacSystemFont, "Segoe UI Emoji", sans-serif`;
+          ctx.fillText(b.ch, b.x + wobble, b.y);
+        }
+        ctx.globalAlpha = 1;
       }
 
       requestAnimationFrame(render);
@@ -1579,6 +2002,7 @@
 
     window.addEventListener("resize", resize);
     resize();
+    setTimeout(updatePanelLayout, 180);
     syncZoomUI();
     requestAnimationFrame(render);
   </script>
