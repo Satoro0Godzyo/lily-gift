@@ -20,7 +20,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #07030b;
+      background: #060309;
       color: #f6eff5;
       overflow: hidden;
       user-select: none;
@@ -34,7 +34,7 @@
       right: 0;
       height: var(--app-h, 100vh);
       overflow: hidden;
-      background: #07030b;
+      background: #060309;
     }
 
     #scene {
@@ -47,14 +47,14 @@
       z-index: 1;
     }
 
-    /* Мягкие градиентные затемнения — текст и кнопки всегда читаемы даже при 400% зуме */
+    /* Мягкие градиенты сверху и снизу для читаемости интерфейса */
     .top-scrim {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 92px;
-      background: linear-gradient(to bottom, rgba(7, 3, 11, 0.90) 0%, rgba(7, 3, 11, 0.48) 54%, rgba(7, 3, 11, 0) 100%);
+      height: 82px;
+      background: linear-gradient(to bottom, rgba(6, 3, 9, 0.90) 0%, rgba(6, 3, 9, 0.42) 56%, rgba(6, 3, 9, 0) 100%);
       pointer-events: none;
       z-index: 5;
     }
@@ -64,13 +64,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 290px;
-      background: linear-gradient(to top, rgba(7, 3, 11, 0.95) 0%, rgba(16, 7, 20, 0.72) 48%, rgba(7, 3, 11, 0) 100%);
+      height: 260px;
+      background: linear-gradient(to top, rgba(6, 3, 9, 0.96) 0%, rgba(12, 6, 16, 0.72) 50%, rgba(6, 3, 9, 0) 100%);
       pointer-events: none;
       z-index: 5;
     }
 
-    /* Верхняя панель управления */
+    /* Верхняя панель */
     .topbar {
       position: absolute;
       top: max(10px, env(safe-area-inset-top) + 8px);
@@ -117,8 +117,8 @@
       min-width: 28px;
       padding: 0 7px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 224, 240, 0.20);
-      background: rgba(22, 12, 28, 0.92);
+      border: 1px solid rgba(255, 224, 240, 0.22);
+      background: rgba(20, 11, 26, 0.92);
       color: rgba(248, 240, 246, 0.95);
       font-family: inherit;
       font-size: 11px;
@@ -128,7 +128,7 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.48);
       transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
@@ -138,22 +138,22 @@
     }
 
     .btn.zoom-label {
-      min-width: 41px;
+      min-width: 40px;
       font-size: 10px;
       color: rgba(232, 218, 232, 0.90);
       font-variant-numeric: tabular-nums;
     }
 
     .btn.active-toggle {
-      border-color: rgba(255, 142, 190, 0.65);
+      border-color: rgba(255, 142, 190, 0.68);
       color: #ffc2dc;
-      background: rgba(56, 20, 44, 0.94);
+      background: rgba(56, 20, 44, 0.95);
     }
 
     .btn.replay {
       padding: 0 10px;
-      background: rgba(164, 42, 94, 0.50);
-      border-color: rgba(255, 144, 190, 0.68);
+      background: rgba(164, 42, 94, 0.54);
+      border-color: rgba(255, 144, 190, 0.70);
       color: #ffe8f1;
     }
 
@@ -170,14 +170,14 @@
       height: 4px;
       border-radius: 2px;
       background: currentColor;
-      opacity: 0.7;
+      opacity: 0.72;
     }
     .btn.playing .music-eq i {
-      animation: eqBounce 0.75s ease-in-out infinite alternate;
+      animation: eqBounce 0.72s ease-in-out infinite alternate;
       opacity: 1;
     }
-    .btn.playing .music-eq i:nth-child(2) { animation-delay: 0.2s; }
-    .btn.playing .music-eq i:nth-child(3) { animation-delay: 0.38s; }
+    .btn.playing .music-eq i:nth-child(2) { animation-delay: 0.18s; }
+    .btn.playing .music-eq i:nth-child(3) { animation-delay: 0.36s; }
 
     @keyframes eqBounce {
       0% { height: 3px; }
@@ -189,7 +189,7 @@
       .topbar { justify-content: center; }
     }
 
-    /* Подсказка жестов — исчезает после первого касания */
+    /* Подсказка жестов — скрывается после первого касания */
     .hint {
       position: absolute;
       top: max(45px, env(safe-area-inset-top) + 42px);
@@ -198,16 +198,16 @@
       text-align: center;
       font-size: 10px;
       letter-spacing: 0.03em;
-      color: rgba(240, 224, 238, 0.72);
+      color: rgba(242, 226, 240, 0.76);
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
       pointer-events: none;
       z-index: 25;
       opacity: 0;
-      transition: opacity 0.65s ease;
+      transition: opacity 0.6s ease;
     }
     .hint.show { opacity: 1; }
 
-    /* Единый нижний док (без backdrop-filter для 100% совместимости с Android/Samsung WebView) */
+    /* Единый нижний блок без backdrop-filter (не пропадает на Android/Samsung WebView) */
     .bottom-dock {
       position: absolute;
       left: 0;
@@ -217,7 +217,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
       padding: 0 10px max(8px, env(safe-area-inset-bottom) + 6px);
       pointer-events: none;
       transform: translateZ(0);
@@ -232,7 +231,7 @@
       pointer-events: auto;
     }
 
-    /* 1. Полоска: таймер "мы вместе" + шкала тепла */
+    /* 1. Таймер и шкала тепла */
     .stats-row {
       display: flex;
       align-items: stretch;
@@ -240,19 +239,19 @@
     }
 
     .stat-pill {
-      height: 29px;
+      height: 28px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 198, 224, 0.18);
-      background: rgba(22, 12, 28, 0.90);
+      border: 1px solid rgba(255, 198, 224, 0.20);
+      background: rgba(20, 11, 26, 0.92);
       padding: 0 10px;
       display: flex;
       align-items: center;
       gap: 5px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 10.5px;
-      color: rgba(248, 232, 240, 0.92);
+      color: rgba(248, 232, 240, 0.94);
       white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
     }
 
     .stat-pill.timer {
@@ -260,7 +259,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-pill .dot-heart {
+    .dot-heart {
       font-size: 10px;
       line-height: 1;
       animation: beat 1.8s ease-in-out infinite;
@@ -281,10 +280,10 @@
 
     .warmth-track {
       flex: 1 1 auto;
-      min-width: 36px;
+      min-width: 34px;
       height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.10);
       overflow: hidden;
     }
 
@@ -304,43 +303,41 @@
       color: #ffdbe9;
     }
 
-    /* 2. Интерактивная карточка-записка с кнопкой "Ответить" */
+    /* 2. Карточка-записка с кнопкой "Ответить" */
     .note-card {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 174, 210, 0.25);
-      background: linear-gradient(135deg, rgba(36, 16, 38, 0.94) 0%, rgba(22, 12, 28, 0.94) 100%);
-      padding: 7px 8px 7px 12px;
+      border: 1px solid rgba(255, 174, 210, 0.28);
+      background: linear-gradient(135deg, rgba(36, 16, 38, 0.95) 0%, rgba(20, 11, 26, 0.95) 100%);
+      padding: 6px 8px 6px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.25s ease, transform 0.14s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.50);
+      transition: border-color 0.24s ease;
     }
 
-    .note-card.reply-active {
-      border-color: rgba(255, 124, 176, 0.60);
-    }
+    .note-card.reply-active { border-color: rgba(255, 124, 176, 0.65); }
 
     .note-main {
       flex: 1 1 auto;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
       cursor: pointer;
     }
 
     .note-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 9px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: rgba(255, 174, 208, 0.65);
+      color: rgba(255, 178, 212, 0.68);
     }
 
     .note-text {
@@ -348,27 +345,24 @@
       font-size: clamp(13px, 3.6vw, 15px);
       line-height: 1.24;
       font-weight: 500;
-      color: #fff0f6;
-      text-shadow: 0 0 14px rgba(255, 110, 168, 0.35);
-      transition: opacity 0.24s ease, transform 0.24s ease;
+      color: #fff2f8;
+      text-shadow: 0 0 12px rgba(255, 110, 168, 0.35);
+      transition: opacity 0.22s ease, transform 0.22s ease;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .note-text.swap {
-      opacity: 0;
-      transform: translateY(3px);
-    }
+    .note-text.swap { opacity: 0; transform: translateY(3px); }
 
     .note-reply-btn {
       flex-shrink: 0;
-      height: 30px;
+      height: 29px;
       padding: 0 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 168, 208, 0.42);
-      background: rgba(255, 108, 168, 0.16);
-      color: #ffe3ef;
+      border: 1px solid rgba(255, 168, 208, 0.45);
+      background: rgba(255, 108, 168, 0.18);
+      color: #ffe6f1;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 11px;
       font-weight: 600;
@@ -377,34 +371,32 @@
       gap: 4px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.12s ease, background 0.18s ease;
     }
+    .note-reply-btn:active { transform: scale(0.93); background: rgba(255, 108, 168, 0.34); }
 
-    .note-reply-btn:active {
-      transform: scale(0.93);
-      background: rgba(255, 108, 168, 0.34);
-    }
-
-    /* 3. Три кнопки реакций */
+    /* 3. Кнопки реакций — счётчик вынесен в верхний угол, подписи НИКОГДА не режутся "..." */
     .action-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
+      padding-top: 6px;
     }
 
     .action-btn {
+      position: relative;
+      overflow: visible;
       flex: 1 1 0;
       min-width: 0;
-      height: 39px;
+      height: 40px;
       padding: 0 6px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 168, 208, 0.45);
-      background: rgba(30, 14, 34, 0.95);
-      color: #fff0f6;
+      border: 1px solid rgba(255, 168, 208, 0.48);
+      background: rgba(30, 14, 34, 0.96);
+      color: #fff2f8;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(10.5px, 3vw, 12.2px);
+      font-size: clamp(11px, 3.1vw, 12.6px);
       font-weight: 600;
       line-height: 1;
       display: inline-flex;
@@ -413,58 +405,63 @@
       gap: 4px;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.56);
       transition: transform 0.12s ease, background 0.18s ease;
       appearance: none;
       -webkit-appearance: none;
     }
 
     .action-btn .emoji { font-size: 13px; line-height: 1; flex-shrink: 0; }
-    .action-btn .label { overflow: hidden; text-overflow: ellipsis; }
+    .action-btn .label { white-space: nowrap; }
     .action-btn:active { transform: scale(0.93); }
 
     .action-btn[data-action="kiss"] {
-      border-color: rgba(255, 126, 180, 0.58);
-      background: rgba(44, 14, 34, 0.96);
+      border-color: rgba(255, 126, 180, 0.62);
+      background: rgba(46, 14, 34, 0.96);
     }
     .action-btn[data-action="kiss"]:active { background: rgba(168, 42, 98, 0.96); }
 
     .action-btn[data-action="hug"] {
-      border-color: rgba(255, 196, 154, 0.52);
-      background: rgba(44, 22, 24, 0.96);
+      border-color: rgba(255, 196, 154, 0.56);
+      background: rgba(46, 22, 24, 0.96);
     }
     .action-btn[data-action="hug"]:active { background: rgba(168, 92, 58, 0.96); }
 
     .action-btn[data-action="love"] {
-      border-color: rgba(255, 98, 146, 0.65);
+      border-color: rgba(255, 98, 146, 0.68);
       background: rgba(58, 14, 32, 0.97);
     }
     .action-btn[data-action="love"]:active { background: rgba(196, 36, 86, 0.97); }
 
     .count-pill {
+      position: absolute;
+      top: -7px;
+      right: 4px;
       display: none;
-      flex-shrink: 0;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
+      min-width: 19px;
+      height: 18px;
+      padding: 0 5px;
       border-radius: 999px;
-      background: rgba(255, 118, 174, 0.36);
-      color: #ffe6f0;
+      border: 1.5px solid #0b050f;
+      background: linear-gradient(135deg, #f0488e, #c92d6e);
+      color: #fff6fa;
       font-size: 9.5px;
       font-weight: 700;
-      line-height: 17px;
+      line-height: 15px;
       text-align: center;
       font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
     }
 
     .count-pill.visible { display: inline-block; }
 
     @keyframes pillPop {
       0% { transform: scale(1); }
-      45% { transform: scale(1.36); background: rgba(255, 118, 174, 0.68); }
+      45% { transform: scale(1.36); }
       100% { transform: scale(1); }
     }
-    .count-pill.pop { animation: pillPop 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .count-pill.pop { animation: pillPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
     @keyframes btnPulse {
       0% { transform: scale(1); }
@@ -472,16 +469,16 @@
       75% { transform: scale(1.04); }
       100% { transform: scale(1); }
     }
-    .action-btn.bump { animation: btnPulse 0.28s ease; }
+    .action-btn.bump { animation: btnPulse 0.26s ease; }
 
-    /* 4. Уютная скруглённая карточка кода tulips.py */
+    /* 4. Компактная скруглённая карточка кода tulips.py */
     .code-card {
       width: 100%;
-      height: 102px;
+      height: 100px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: rgba(16, 11, 20, 0.94);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(14, 10, 18, 0.95);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -509,12 +506,7 @@
     .dot.red { background: #ff5f56; }
     .dot.yellow { background: #ffbd2e; }
     .dot.green { background: #27c93f; }
-
-    .filename {
-      margin-left: 6px;
-      font-size: 9.5px;
-      color: rgba(215, 210, 226, 0.56);
-    }
+    .filename { margin-left: 6px; font-size: 9.5px; color: rgba(215, 210, 226, 0.56); }
 
     .code-viewport {
       flex: 1 1 auto;
@@ -525,27 +517,22 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
     }
 
-    .code-track {
-      will-change: transform;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .code-track { will-change: transform; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .code-line {
       display: flex;
       align-items: center;
-      height: 16.5px;
+      height: 16px;
       padding: 0 10px;
-      font-size: clamp(9.2px, 2.4vw, 10.6px);
+      font-size: clamp(9.1px, 2.4vw, 10.5px);
       white-space: pre;
       opacity: 0.58;
       border-left: 2px solid transparent;
-      transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
-
     .code-line.active {
       opacity: 1;
       background: rgba(255, 118, 174, 0.14);
-      border-left-color: rgba(255, 146, 194, 0.9);
+      border-left-color: rgba(255, 146, 194, 0.92);
     }
 
     .ln {
@@ -553,7 +540,7 @@
       flex-shrink: 0;
       margin-right: 8px;
       text-align: right;
-      color: rgba(165, 155, 178, 0.42);
+      color: rgba(165, 155, 178, 0.44);
       font-size: 8.5px;
     }
 
@@ -565,14 +552,14 @@
     .p { color: #9188a3; }
     .c { color: #6c637d; }
 
-    @media (max-height: 650px) {
-      .code-card { height: 82px; }
-      .action-btn { height: 35px; }
-      .note-card { min-height: 40px; padding: 5px 8px 5px 10px; }
-      .stat-pill { height: 26px; }
+    @media (max-height: 660px) {
+      .code-card { height: 78px; }
+      .action-btn { height: 36px; }
+      .note-card { min-height: 38px; padding: 5px 8px 5px 10px; }
+      .stat-pill { height: 25px; }
     }
 
-    /* Всплывающее уведомление */
+    /* Уведомление */
     .toast {
       position: fixed;
       top: max(54px, env(safe-area-inset-top) + 48px);
@@ -591,25 +578,21 @@
       opacity: 0;
       pointer-events: none;
       z-index: 90;
-      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Модалка ответа */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 2, 8, 0.72);
+      background: rgba(4, 2, 8, 0.74);
       display: none;
       align-items: flex-end;
       justify-content: center;
       padding: 12px 12px max(16px, env(safe-area-inset-bottom) + 12px);
       z-index: 80;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
@@ -624,35 +607,17 @@
       gap: 11px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.75);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      animation: sheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     @keyframes sheetIn {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .modal-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff0f6;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .modal-title { font-size: 15px; font-weight: 600; color: #fff0f6; display: flex; justify-content: space-between; align-items: center; }
+    .modal-sub { font-size: 11px; color: rgba(235, 214, 228, 0.62); font-weight: 400; }
 
-    .modal-sub {
-      font-size: 11.5px;
-      color: rgba(235, 214, 228, 0.62);
-      font-weight: 400;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip-btn {
       border: 1px solid rgba(255, 168, 208, 0.28);
       background: rgba(255, 120, 176, 0.12);
@@ -691,24 +656,9 @@
     }
     .note-textarea.shake { animation: shakeX 0.26s ease; }
 
-    .modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .char-count {
-      font-size: 11px;
-      color: rgba(215, 198, 214, 0.5);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .char-count { font-size: 11px; color: rgba(215, 198, 214, 0.5); font-variant-numeric: tabular-nums; }
+    .modal-actions { display: flex; gap: 8px; }
     .m-btn {
       height: 36px;
       padding: 0 14px;
@@ -721,7 +671,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .m-btn.primary {
       border-color: rgba(255, 134, 186, 0.65);
       background: linear-gradient(90deg, #cf3f7e, #e85a90);
@@ -832,10 +781,8 @@
     // ================== НАСТРОЙКИ ==================
     const CONFIG = {
       headerText: "для тебя",
-      // Дата начала отношений (для живого счётчика "мы вместе")
       togetherSince: "2026-10-12T00:00:00",
-      // По желанию: ссылка на MP3 (если пусто — играет встроенная нежная шкатулка)
-      audioUrl: "",
+      audioUrl: "", // можно указать "./song.mp3", если загрузишь свой трек в репозиторий
       phrases: [
         "люблю тебя",
         "ценю тебя",
@@ -847,16 +794,15 @@
         "ты самая лучшая",
         "я верю в тебя"
       ],
-      paperWords: "для тебя всегда нежность тепло рядом ",
-      leafWords: "leaf()stem()spring ",
-      wingWords: "morpho*wing()✦",
+      paperWords: "wrap[]=fold()paper*",
+      leafWords: "leaf()stem()",
+      wingWords: "morpho*wing()",
       phraseIntervalMs: 3600
     };
 
     // ================== НАСТРОЙКИ ФИДБЕКА ==================
     const FEEDBACK = {
-      // Выбери режим: "none" | "ntfy" | "worker" | "gas" | "telegram"
-      mode: "none",
+      mode: "none", // "none" | "ntfy" | "worker" | "gas" | "telegram"
       ntfyTopic: "",
       workerUrl: "",
       gasUrl: "",
@@ -867,14 +813,13 @@
     };
     // =======================================================
 
-    // Telegram WebApp инициализация
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       try {
         tg.ready();
         tg.expand();
-        tg.setHeaderColor("#07030b");
-        tg.setBackgroundColor("#07030b");
+        tg.setHeaderColor("#060309");
+        tg.setBackgroundColor("#060309");
         if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
       } catch (e) {}
     }
@@ -900,7 +845,6 @@
 
     document.getElementById("headerText").textContent = CONFIG.headerText;
 
-    // Тост
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
@@ -910,10 +854,10 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
     }
 
-    // ================== ЖИВОЙ ТАЙМЕР "МЫ ВМЕСТЕ" ==================
+    // ================== ТАЙМЕР "МЫ ВМЕСТЕ" ==================
     const timerValueEl = document.getElementById("timerValue");
     const togetherStartMs = new Date(CONFIG.togetherSince).getTime();
-    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    const pad2 = n => (n < 10 ? "0" + n : String(n));
     function updateTogetherTimer() {
       if (!Number.isFinite(togetherStartMs)) {
         timerValueEl.textContent = "вместе навсегда";
@@ -929,7 +873,7 @@
     updateTogetherTimer();
     setInterval(updateTogetherTimer, 1000);
 
-    // ================== СТАТИСТИКА, УРОВЕНЬ ТЕПЛА И ФИДБЕК ==================
+    // ================== СТАТИСТИКА И ФИДБЕК ==================
     const STORE_KEY = "tulip_gift_stats_v2";
     const LEGACY_KEY = "tulip_gift_stats_v1";
     const SESSION_OPEN_KEY = "tulip_gift_opened_session_v1";
@@ -1005,14 +949,12 @@
 
     function formatDuration(sec) {
       if (sec < 60) return `${sec} сек`;
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
+      const m = Math.floor(sec / 60), s = sec % 60;
       return s > 0 ? `${m} мин ${s} сек` : `${m} мин`;
     }
 
     function pluralRaz(n) {
-      const a = Math.abs(n) % 100;
-      const b = a % 10;
+      const a = Math.abs(n) % 100, b = a % 10;
       if (a > 10 && a < 20) return "раз";
       if (b > 1 && b < 5) return "раза";
       return "раз";
@@ -1037,13 +979,10 @@
         lines.push(`⏱ В букете: ${formatDuration(elapsedSec)} · Открытий: ${stats.visits}`);
       }
       return {
-        event: eventType,
-        who,
-        note: noteText,
+        event: eventType, who, note: noteText,
         delta: { ...delta },
         totals: { kiss: stats.kiss, hug: stats.hug, love: stats.love },
-        visits: stats.visits,
-        elapsedSec,
+        visits: stats.visits, elapsedSec,
         timestamp: new Date().toISOString(),
         text: lines.join("\n")
       };
@@ -1055,32 +994,20 @@
       try {
         if (mode === "ntfy" && FEEDBACK.ntfyTopic) {
           fetch("https://ntfy.sh/" + encodeURIComponent(FEEDBACK.ntfyTopic), {
-            method: "POST",
-            headers: { "Title": "Tulip Gift" },
-            body: payload.text,
-            keepalive: true
+            method: "POST", headers: { "Title": "Tulip Gift" }, body: payload.text, keepalive: true
           }).catch(() => {});
         } else if (mode === "worker" && FEEDBACK.workerUrl) {
           fetch(FEEDBACK.workerUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            keepalive: true
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true
           }).catch(() => {});
         } else if (mode === "gas" && FEEDBACK.gasUrl) {
           fetch(FEEDBACK.gasUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-            keepalive: true
+            method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), keepalive: true
           }).catch(() => {});
         } else if (mode === "telegram" && FEEDBACK.tgBotToken && FEEDBACK.tgChatId) {
           fetch(`https://api.telegram.org/bot${FEEDBACK.tgBotToken}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: FEEDBACK.tgChatId, text: payload.text }),
-            keepalive: true
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: FEEDBACK.tgChatId, text: payload.text }), keepalive: true
           }).catch(() => {});
         }
       } catch (e) {}
@@ -1112,20 +1039,14 @@
       setTimeout(() => dispatchFeedback(buildFeedbackPayload("open", { kiss: 0, hug: 0, love: 0 })), 900);
     }
 
-    // ================== МЕЛОДИЯ (WEB AUDIO ШКАТУЛКА ИЛИ MP3) ==================
+    // ================== МЕЛОДИЯ ==================
     const btnMusic = document.getElementById("btnMusic");
-    let musicPlaying = false;
-    let audioCtx = null;
-    let musicMaster = null;
-    let musicInterval = null;
-    let customAudio = null;
-    let noteStep = 0;
-
+    let musicPlaying = false, audioCtx = null, musicMaster = null, musicInterval = null, customAudio = null, noteStep = 0;
     const CHORDS = [
-      [174.61, 220.00, 261.63, 329.63, 440.00, 523.25], // Fmaj7
-      [146.83, 220.00, 261.63, 329.63, 349.23, 440.00], // Dm7
-      [116.54, 174.61, 220.00, 293.66, 349.23, 440.00], // Bbmaj7
-      [130.81, 196.00, 261.63, 293.66, 329.63, 392.00]  // C6sus2
+      [174.61, 220.00, 261.63, 329.63, 440.00, 523.25],
+      [146.83, 220.00, 261.63, 329.63, 349.23, 440.00],
+      [116.54, 174.61, 220.00, 293.66, 349.23, 440.00],
+      [130.81, 196.00, 261.63, 293.66, 329.63, 392.00]
     ];
     const ARP_PATTERN = [0, 2, 3, 5, 4, 3, 2, 1];
 
@@ -1134,68 +1055,40 @@
       const now = audioCtx.currentTime;
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc1.type = "sine";
-      osc2.type = "triangle";
+      const g = audioCtx.createGain(), g2 = audioCtx.createGain();
+      osc1.type = "sine"; osc2.type = "triangle";
       osc1.frequency.setValueAtTime(freq, now);
       osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const g2 = audioCtx.createGain();
       g2.gain.setValueAtTime(0.14, now);
-
       g.gain.setValueAtTime(0.0001, now);
       g.gain.linearRampToValueAtTime(0.28, now + 0.022);
       g.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
-
-      osc1.connect(g);
-      osc2.connect(g2);
-      g2.connect(g);
-      g.connect(musicMaster);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + 1.9);
-      osc2.stop(now + 1.9);
+      osc1.connect(g); osc2.connect(g2); g2.connect(g); g.connect(musicMaster);
+      osc1.start(now); osc2.start(now);
+      osc1.stop(now + 1.9); osc2.stop(now + 1.9);
     }
 
     function startMusic() {
       try {
         if (CONFIG.audioUrl) {
-          if (!customAudio) {
-            customAudio = new Audio(CONFIG.audioUrl);
-            customAudio.loop = true;
-            customAudio.volume = 0.55;
-          }
+          if (!customAudio) { customAudio = new Audio(CONFIG.audioUrl); customAudio.loop = true; customAudio.volume = 0.55; }
           customAudio.play().catch(() => {});
         } else {
           if (!audioCtx) {
             const AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) { showToast("Звук не поддерживается"); return; }
             audioCtx = new AC();
-            const lp = audioCtx.createBiquadFilter();
-            lp.type = "lowpass";
-            lp.frequency.value = 1750;
-
-            const delay = audioCtx.createDelay(0.6);
-            delay.delayTime.value = 0.34;
-            const fb = audioCtx.createGain();
-            fb.gain.value = 0.28;
-
-            musicMaster = audioCtx.createGain();
-            musicMaster.gain.value = 0.14;
-
-            musicMaster.connect(lp);
-            lp.connect(audioCtx.destination);
-            lp.connect(delay);
-            delay.connect(fb);
-            fb.connect(delay);
-            delay.connect(audioCtx.destination);
+            const lp = audioCtx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1750;
+            const delay = audioCtx.createDelay(0.6); delay.delayTime.value = 0.34;
+            const fb = audioCtx.createGain(); fb.gain.value = 0.28;
+            musicMaster = audioCtx.createGain(); musicMaster.gain.value = 0.14;
+            musicMaster.connect(lp); lp.connect(audioCtx.destination);
+            lp.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(audioCtx.destination);
           }
           if (audioCtx.state === "suspended") audioCtx.resume();
           const tick = () => {
             const chord = CHORDS[Math.floor(noteStep / 8) % CHORDS.length];
-            const idx = ARP_PATTERN[noteStep % ARP_PATTERN.length];
-            playBoxNote(chord[idx]);
+            playBoxNote(chord[ARP_PATTERN[noteStep % ARP_PATTERN.length]]);
             noteStep++;
           };
           tick();
@@ -1215,11 +1108,7 @@
       btnMusic.classList.remove("playing", "active-toggle");
     }
 
-    btnMusic.addEventListener("click", () => {
-      haptic("light");
-      if (musicPlaying) pauseMusic();
-      else startMusic();
-    });
+    btnMusic.addEventListener("click", () => { haptic("light"); musicPlaying ? pauseMusic() : startMusic(); });
 
     // ================== ОКНО КОДА tulips.py ==================
     const CODE_LINES = [
@@ -1230,17 +1119,17 @@
       [5, [["s",'  "любимая моя девочка"'],["p",","]]],
       [6, [["s",'  "я горжусь тобой"'],["p",", "],["s",'"ты самая лучшая"']]],
       [7, [["p","]"]]],
-      [8, [["k","def "],["f","wrap_korean_paper"],["p","("],["v","open_front"],["p","="],["k","True"],["p","):"]]],
-      [9, [["v","  cone "],["p","= "],["f","linear_fan"],["p","("],["v","layers"],["p","="],["n","2"],["p",")"]]],
-      [10,[["v","  ribbon "],["p","= "],["f","tie_satin_bow"],["p","("],["v","waist_y"],["p","=-"],["n","0.68"],["p",")"]]],
-      [11,[["k","def "],["f","arrange_tulips"],["p","("],["v","count"],["p","="],["n","13"],["p","):"]]],
-      [12,[["v","  buds "],["p","= "],["f","relax_no_overlap"],["p","("],["v","cone"],["p",")"]]],
-      [13,[["v","  stems "],["p","= "],["f","connect_waist"],["p","("],["v","buds"],["p",")"]]],
-      [14,[["k","  for "],["v","t "],["k","in "],["v","buds"],["p",": "],["c","# 6 goblet petals"]]],
-      [15,[["v","    petal "],["p","= "],["f","weave_text"],["p","("],["v","t"],["p",", "],["v","NOTES"],["p",")"]]],
-      [16,[["v","  stamen "],["p","= "],["f","glow_anthers"],["p","("],["v","GOLD"],["p",")"]]],
-      [17,[["v","morpho"],["p","."],["f","perch"],["p","("],["v","crown_tulip"],["p",")"]]],
-      [18,[["k","return "],["v","camera"],["p","."],["f","focus"],["p","("],["v","hero_tulip"],["p",", "],["v","zoom"],["p","="],["n","1.8"],["p",")"]]]
+      [8, [["k","def "],["f","build_paper_collar"],["p","("],["v","layers"],["p","="],["n","2"],["p","):"]]],
+      [9, [["v","  cone "],["p","= "],["f","hourglass_wrap"],["p","("],["v","DUSTY_ROSE"],["p",")"]]],
+      [10,[["v","  bow "],["p","= "],["f","tie_ribbon"],["p","("],["v","PEARL_WHITE"],["p",")"]]],
+      [11,[["k","def "],["f","build_tulip_dome"],["p","("],["v","count"],["p","="],["n","29"],["p","):"]]],
+      [12,[["v","  rings "],["p","= "],["f","pack_hemisphere"],["p","(["],["n","1"],["p",","],["n","6"],["p",","],["n","10"],["p",","],["n","12"],["p","])"]]],
+      [13,[["v","  moss "],["p","= "],["f","fill_collar_leaves"],["p","("],["v","EMERALD"],["p",")"]]],
+      [14,[["k","  for "],["v","t "],["k","in "],["v","rings"],["p",": "],["c","# solid mosaic petals"]]],
+      [15,[["v","    petals "],["p","= "],["f","goblet_6"],["p","("],["v","t"],["p",", "],["v","NOTES"],["p",")"]]],
+      [16,[["v","  fillers "],["p","= "],["f","add_gypsophila"],["p","("],["v","WHITE"],["p",")"]]],
+      [17,[["v","morpho"],["p","."],["f","perch"],["p","("],["v","crown"],["p",")"]]],
+      [18,[["k","return "],["v","camera"],["p","."],["f","zoom_to"],["p","("],["v","HERO_TULIP"],["p",")"]]]
     ];
 
     const bottomDock = document.getElementById("bottomDock");
@@ -1274,7 +1163,7 @@
       return row;
     });
 
-    const LINE_H = 16.5;
+    const LINE_H = 16;
     let activeCodeIdx = -1;
     function setActiveLine(idx) {
       idx = Math.max(0, Math.min(codeEls.length - 1, idx));
@@ -1282,17 +1171,14 @@
       if (activeCodeIdx >= 0) codeEls[activeCodeIdx].classList.remove("active");
       activeCodeIdx = idx;
       codeEls[idx].classList.add("active");
-      const vpH = Math.max(40, codeCard.clientHeight - 24);
+      const vpH = Math.max(38, codeCard.clientHeight - 24);
       const visibleCount = Math.max(3, Math.floor(vpH / LINE_H));
       const maxScroll = Math.max(0, (codeEls.length - visibleCount) * LINE_H);
-      const scroll = clamp((idx - 1) * LINE_H, 0, maxScroll);
-      codeTrack.style.transform = `translateY(${-scroll}px)`;
+      codeTrack.style.transform = `translateY(${-clamp((idx - 1) * LINE_H, 0, maxScroll)}px)`;
     }
 
-    // ================== КАРТОЧКА ЗАПИСКИ И МОДАЛКА ОТВЕТА ==================
-    let curPhraseIdx = 0;
-    let lastAutoPhraseTick = performance.now();
-    let replyOverrideUntil = 0;
+    // ================== ЗАПИСКА И ОТВЕТ ==================
+    let curPhraseIdx = 0, lastAutoPhraseTick = performance.now(), replyOverrideUntil = 0;
 
     function setNoteContent(text, idxLabel, isReply = false) {
       noteTextEl.classList.add("swap");
@@ -1301,17 +1187,16 @@
         if (idxLabel !== null) noteIndexEl.textContent = idxLabel;
         noteCard.classList.toggle("reply-active", isReply);
         noteTextEl.classList.remove("swap");
-      }, 140);
+      }, 130);
     }
 
-    function advancePhraseManually() {
+    noteTapArea.addEventListener("click", () => {
       haptic("light");
       replyOverrideUntil = 0;
       curPhraseIdx = (curPhraseIdx + 1) % CONFIG.phrases.length;
       lastAutoPhraseTick = performance.now();
       setNoteContent(CONFIG.phrases[curPhraseIdx], `${curPhraseIdx + 1}/${CONFIG.phrases.length}`, false);
-    }
-    noteTapArea.addEventListener("click", advancePhraseManually);
+    });
 
     const noteModal = document.getElementById("noteModal");
     const noteInput = document.getElementById("noteInput");
@@ -1339,18 +1224,10 @@
       setTimeout(syncViewportHeight, 120);
     }
 
-    btnReply.addEventListener("click", e => {
-      e.stopPropagation();
-      openNoteModal();
-    });
+    btnReply.addEventListener("click", e => { e.stopPropagation(); openNoteModal(); });
     noteCancel.addEventListener("click", closeNoteModal);
-    noteModal.addEventListener("click", e => {
-      if (e.target === noteModal) closeNoteModal();
-    });
-
-    noteInput.addEventListener("input", () => {
-      noteCharCount.textContent = `${noteInput.value.length}/300`;
-    });
+    noteModal.addEventListener("click", e => { if (e.target === noteModal) closeNoteModal(); });
+    noteInput.addEventListener("input", () => { noteCharCount.textContent = `${noteInput.value.length}/300`; });
 
     document.querySelectorAll(".chip-btn").forEach(chip => {
       chip.addEventListener("click", () => {
@@ -1365,9 +1242,7 @@
     noteSend.addEventListener("click", () => {
       const txt = noteInput.value.trim();
       if (!txt) {
-        noteInput.classList.remove("shake");
-        void noteInput.offsetWidth;
-        noteInput.classList.add("shake");
+        noteInput.classList.remove("shake"); void noteInput.offsetWidth; noteInput.classList.add("shake");
         haptic("light");
         return;
       }
@@ -1375,12 +1250,9 @@
       stats.lastNote = txt;
       saveStats(stats);
       dispatchFeedback(buildFeedbackPayload("note", { kiss: 0, hug: 0, love: 0 }, txt));
-      noteInput.value = "";
-      noteCharCount.textContent = "0/300";
+      noteInput.value = ""; noteCharCount.textContent = "0/300";
       closeNoteModal();
-
-      const r = noteCard.getBoundingClientRect();
-      const appR = appEl.getBoundingClientRect();
+      const r = noteCard.getBoundingClientRect(), appR = appEl.getBoundingClientRect();
       spawnBurst("love", r.left - appR.left + r.width * 0.5, r.top - appR.top, 20);
       showToast("Сообщение отправлено 💌");
       replyOverrideUntil = performance.now() + 3000;
@@ -1391,48 +1263,24 @@
     const ACTION_META = {
       kiss: {
         particles: ["💋", "😘", "💕", "✨"],
-        replies: [
-          "поймал твой поцелуй 💋",
-          "целую тебя в ответ миллион раз",
-          "улыбаюсь прямо сейчас",
-          "очень соскучился по тебе"
-        ],
-        glow: [255, 72, 136],
-        haptic: "medium",
-        zoomBump: 0.025
+        replies: ["поймал твой поцелуй 💋", "целую тебя в ответ миллион раз", "улыбаюсь прямо сейчас", "очень соскучился по тебе"],
+        glow: [255, 72, 136], haptic: "medium", zoomBump: 0.025
       },
       hug: {
         particles: ["🤗", "🤍", "✨", "🌸"],
-        replies: [
-          "крепко-крепко обнимаю тебя",
-          "прижимаю к себе поближе",
-          "рядом с тобой всегда тепло",
-          "держи мои самые тёплые объятия"
-        ],
-        glow: [255, 182, 138],
-        haptic: "medium",
-        zoomBump: 0.048
+        replies: ["крепко-крепко обнимаю тебя", "прижимаю к себе поближе", "рядом с тобой всегда тепло", "держи мои самые тёплые объятия"],
+        glow: [255, 182, 138], haptic: "medium", zoomBump: 0.048
       },
       love: {
         particles: ["❤️", "💗", "💖", "💕", "✨"],
-        replies: [
-          "и я тебя очень сильно люблю ❤️",
-          "ты моя самая лучшая девочка",
-          "безумно дорожу тобой",
-          "я горжусь тобой и верю в тебя"
-        ],
-        glow: [255, 52, 108],
-        haptic: "heavy",
-        zoomBump: 0.062
+        replies: ["и я тебя очень сильно люблю ❤️", "ты моя самая лучшая девочка", "безумно дорожу тобой", "я горжусь тобой и верю в тебя"],
+        glow: [255, 52, 108], haptic: "heavy", zoomBump: 0.062
       }
     };
 
     const replyIdx = { kiss: 0, hug: 0, love: 0 };
     const bursts = [];
-    let actionPulse = 0;
-    let actionGlow = [255, 72, 136];
-    let actionZoomBump = 0;
-    let actionNod = 0;
+    let actionPulse = 0, actionGlow = [255, 72, 136], actionZoomBump = 0, actionNod = 0;
 
     function updateCounterPill(kind, animate = false) {
       const el = document.getElementById(`cnt-${kind}`);
@@ -1441,9 +1289,7 @@
       el.textContent = String(val);
       el.classList.toggle("visible", val > 0);
       if (animate && val > 0) {
-        el.classList.remove("pop");
-        void el.offsetWidth;
-        el.classList.add("pop");
+        el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
       }
     }
 
@@ -1451,7 +1297,6 @@
       const meta = ACTION_META[kind];
       const count = customCount || (kind === "love" ? 18 : 14);
       for (let i = 0; i < count; i++) {
-        const ch = meta.particles[i % meta.particles.length];
         bursts.push({
           x: originX + (Math.random() - 0.5) * 44,
           y: originY - 6 + (Math.random() - 0.5) * 10,
@@ -1460,9 +1305,8 @@
           wobblePhase: Math.random() * Math.PI * 2,
           wobbleAmp: 20 + Math.random() * 34,
           size: 16 + Math.random() * 12,
-          ch,
-          age: 0,
-          life: 1.45 + Math.random() * 0.85
+          ch: meta.particles[i % meta.particles.length],
+          age: 0, life: 1.45 + Math.random() * 0.85
         });
       }
     }
@@ -1473,26 +1317,15 @@
       btn.addEventListener("click", () => {
         const meta = ACTION_META[kind];
         haptic(meta.haptic);
-
-        stats[kind] += 1;
-        saveStats(stats);
+        stats[kind] += 1; saveStats(stats);
         updateCounterPill(kind, true);
         updateWarmth(true);
         queueReactionFeedback(kind);
-
-        btn.classList.remove("bump");
-        void btn.offsetWidth;
-        btn.classList.add("bump");
-
-        const rect = btn.getBoundingClientRect();
-        const appRect = appEl.getBoundingClientRect();
+        btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+        const rect = btn.getBoundingClientRect(), appRect = appEl.getBoundingClientRect();
         spawnBurst(kind, rect.left - appRect.left + rect.width * 0.5, rect.top - appRect.top);
-
-        actionPulse = 1.0;
-        actionGlow = meta.glow;
-        actionZoomBump = meta.zoomBump;
+        actionPulse = 1.0; actionGlow = meta.glow; actionZoomBump = meta.zoomBump;
         if (kind === "hug") actionNod = 1.0;
-
         const msg = meta.replies[replyIdx[kind] % meta.replies.length];
         replyIdx[kind] += 1;
         replyOverrideUntil = performance.now() + 2600;
@@ -1512,8 +1345,7 @@
     function mulberry32(seed) {
       let a = seed >>> 0;
       return () => {
-        a |= 0;
-        a = (a + 0x6d2b79f5) | 0;
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
         let t = Math.imul(a ^ (a >>> 15), 1 | a);
         t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -1537,41 +1369,18 @@
       return { up, right, fwd };
     }
 
-    // ================== ЧИСТАЯ ЛИНЕЙНАЯ ГЕОМЕТРИЯ КОНУСА ОБЁРТКИ ==================
-    const WAIST_Y = -0.68;
-
-    function getPaperInnerR(y) {
-      const t = Math.max(0, (y - WAIST_Y) / 1.80);
-      return 0.22 + 1.26 * t;
-    }
-
-    function getInnerLipY(a) {
-      const sinA = Math.sin(a);
-      const uBack = clamp((1 - sinA) * 0.5, 0, 1);
-      const wave = 0.032 * Math.sin(a * 7 + 0.4) * smoothstep(0.28, 0.85, uBack);
-      return 0.04 + 1.18 * Math.pow(uBack, 1.16) + wave;
-    }
-
-    function getOuterLipY(a) {
-      const sinA = Math.sin(a);
-      const uBack = clamp((1 - sinA) * 0.5, 0, 1);
-      const wave = 0.042 * Math.sin(a * 5 + 1.1) * smoothstep(0.22, 0.85, uBack);
-      const edgeOffset = lerp(-0.04, 0.16, smoothstep(0.2, 0.85, uBack));
-      return 0.04 + 1.18 * Math.pow(uBack, 1.16) + edgeOffset + wave;
-    }
-
-    // ================== СБОРКА 3D-БУКЕТА ==================
-    const rand = mulberry32(20270308);
+    // ================== СБОРКА БУКЕТА: КОРОТКИЙ КОРЕЙСКИЙ ВОРОТНИК + ШАПКА ИЗ 29 ТЮЛЬПАНОВ ==================
+    const rand = mulberry32(20270314);
     const pts = [];
     const dewdrops = [];
-
     const PHRASE_STREAM = CONFIG.phrases.join(" ") + " ";
-    let leafPtr = 0, wingPtr = 0;
+    let paperPtr = 0, leafPtr = 0, wingPtr = 0;
 
-    const nextLeafChar = () => CONFIG.leafWords[leafPtr++ % CONFIG.leafWords.length];
-    const nextWingChar = () => CONFIG.wingWords[wingPtr++ % CONFIG.wingWords.length];
+    const nextPaperChar = () => CONFIG.paperWords[paperPtr++ % CONFIG.paperWords.length];
+    const nextLeafChar  = () => CONFIG.leafWords[leafPtr++ % CONFIG.leafWords.length];
+    const nextWingChar  = () => CONFIG.wingWords[wingPtr++ % CONFIG.wingWords.length];
 
-    // kind: 1 = бутоны/листья, 2 = бабочка, 4 = бумага, 5 = атласная лента/бант
+    // kind: 1 = цветы/листья, 2 = бабочка, 4 = розовая бумага, 5 = белая лента
     function pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, kind, step, spec, sway, swaySeed, twoSided = true) {
       const n = norm3(nx, ny, nz);
       pts.push({
@@ -1582,358 +1391,241 @@
         b: clamp(b | 0, 0, 255),
         ch,
         order: clamp(order, 0, 1),
-        kind,
-        step,
-        spec,
-        sway,
-        swaySeed,
-        twoSided,
-        sx: (rand() - 0.5) * 0.85,
-        sy: (rand() - 0.5) * 0.78,
-        sz: (rand() - 0.5) * 0.85
+        kind, step, spec, sway, swaySeed, twoSided,
+        sx: (rand() - 0.5) * 0.90,
+        sy: (rand() - 0.5) * 0.80,
+        sz: (rand() - 0.5) * 0.90
       });
     }
 
-    const addPaperPt = (x, y, z, nx, ny, nz, r, g, b, ch, order, spec = 0.08) =>
-      pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, 4, 0.048, spec, 0, 0);
+    const WAIST_Y = -0.82;
 
-    const addRibbonPt = (x, y, z, nx, ny, nz, r, g, b, ch, order, sway = 0, swaySeed = 0) =>
-      pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, 5, 0.040, 0.48, sway, swaySeed);
-
-    const addFoliagePt = (x, y, z, nx, ny, nz, r, g, b, ch, order, sway, swaySeed, spec = 0.22) =>
-      pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, 1, 0.044, spec, sway, swaySeed);
-
-    const addFlowerPt = (x, y, z, nx, ny, nz, r, g, b, ch, order, step, spec, sway, swaySeed) =>
-      pushPt(x, y, z, nx, ny, nz, r, g, b, ch, order, 1, step, spec, sway, swaySeed);
-
+    // 1. Плотная пыльно-розовая бумага (форма песочных часов, как в видео с лилиями — НИКОГДА не закрывает цветы!)
     function buildPaper() {
-      const yStep = 0.046;
+      const triWave = (a, n, shift) => {
+        const u = (((a / (Math.PI * 2)) * n + shift) % 1 + 1) % 1;
+        return Math.abs(u * 2 - 1); // 0..1 острые уголки
+      };
 
-      // Нижняя плиссированная юбка — осветлена и с мягкой фактурой, чтобы низ не проваливался в тень
-      let rowIdx = 0;
-      for (let y = WAIST_Y; y >= -1.50; y -= yStep) {
-        const s = clamp((WAIST_Y - y) / 0.82, 0, 1);
-        const baseR = 0.235 + 0.064 * Math.sin(s * Math.PI * 0.82);
-        const cols = Math.max(32, Math.round((2 * Math.PI * baseR) / 0.044));
+      // Нижняя расклешённая юбка (y: -0.82 -> -1.52)
+      const sRows = 22;
+      for (let i = 0; i <= sRows; i++) {
+        const s = i / sRows;
+        const y = lerp(WAIST_Y, -1.52, s);
+        const radBase = lerp(0.21, 0.44, Math.pow(s, 0.82));
+        const cols = Math.max(30, Math.round((2 * Math.PI * radBase) / 0.044));
         for (let j = 0; j < cols; j++) {
           const a = (j / cols) * Math.PI * 2;
-          const pleat = 0.012 * Math.sin(a * 7 + s * 0.8) * (0.3 + 0.7 * s);
-          const r = baseR + pleat;
-          const bottomRim = smoothstep(0.84, 1.0, s) * 0.22;
-          const shade = clamp(0.38 + 0.40 * (0.5 + 0.5 * Math.sin(a * 7 + s * 0.8)) + 0.14 * (1 - s) + bottomRim, 0.16, 1);
-          addPaperPt(
-            r * Math.cos(a), y, r * Math.sin(a),
-            Math.cos(a), -0.06, Math.sin(a),
-            lerp(88, 206, shade),
-            lerp(60, 148, shade),
-            lerp(76, 168, shade),
-            CONFIG.paperWords[(rowIdx * 5 + j) % CONFIG.paperWords.length],
-            0.03 + (1 - s) * 0.18
+          const pleat = 0.028 * Math.sin(a * 7 + s * 0.45) * (0.25 + 0.75 * s);
+          const wedge = triWave(a, 7, 0.1);
+          const r = radBase + pleat + 0.022 * wedge * s;
+          const bottomDip = -0.045 * wedge * smoothstep(0.65, 1.0, s);
+          const foldTone = 0.5 + 0.5 * Math.sin(a * 7 + s * 0.45);
+          const tCol = clamp(0.22 + 0.42 * foldTone + 0.20 * (1 - s) + 0.16 * wedge * s, 0.12, 1);
+          pushPt(
+            r * Math.cos(a), y + bottomDip, r * Math.sin(a),
+            Math.cos(a), -0.14, Math.sin(a),
+            lerp(116, 224, tCol), lerp(68, 152, tCol), lerp(88, 174, tCol),
+            nextPaperChar(), 0.02 + (1 - s) * 0.16, 4, 0.048, 0.10, 0, 0
           );
         }
-        rowIdx++;
       }
 
-      for (let r = 0.04; r <= 0.26; r += 0.045) {
-        const cols = Math.max(8, Math.round((2 * Math.PI * r) / 0.045));
+      // Донце снизу
+      for (let r = 0.05; r <= 0.42; r += 0.055) {
+        const cols = Math.max(10, Math.round((2 * Math.PI * r) / 0.052));
         for (let j = 0; j < cols; j++) {
           const a = (j / cols) * Math.PI * 2;
-          addPaperPt(r * Math.cos(a), -1.50, r * Math.sin(a), 0, -1, 0, 78, 54, 68, "·", 0.02, 0.0);
+          pushPt(r * Math.cos(a), -1.52, r * Math.sin(a), 0, -1, 0, 96, 56, 74, ".", 0.02, 4, 0.055, 0.0, 0, 0);
         }
       }
 
-      const maxY = 1.44;
+      // Верхний 2-слойный воротник-чаша (останавливается ПРЯМО под шапкой тюльпанов!)
       for (let layer = 0; layer < 2; layer++) {
-        const isInner = layer === 0;
-        let lRow = 0;
-        for (let y = WAIST_Y; y <= maxY; y += yStep) {
-          const rBase = getPaperInnerR(y);
-          const sApprox = clamp((y - WAIST_Y) / (maxY - WAIST_Y), 0, 1);
-          const rAvg = rBase + (isInner ? 0.06 : 0.22);
-          const cols = Math.max(36, Math.round((2 * Math.PI * rAvg) / 0.046));
+        const isOuter = layer === 1;
+        const corners = isOuter ? 6 : 5;
+        const shift = isOuter ? 0.18 : 0.04;
+        const rows = isOuter ? 28 : 26;
+
+        for (let i = 0; i <= rows; i++) {
+          const s = i / rows;
+          const rAvg = lerp(0.21, isOuter ? 1.24 : 1.12, Math.pow(s, 0.88));
+          const cols = Math.max(36, Math.round((2 * Math.PI * rAvg) / 0.045));
 
           for (let j = 0; j < cols; j++) {
             const a = (j / cols) * Math.PI * 2;
-            const topY = isInner ? getInnerLipY(a) : getOuterLipY(a);
-            if (y > topY) continue;
+            const sinA = Math.sin(a); // +1 спереди, -1 сзади
+            const uBack = clamp((1 - sinA) * 0.5, 0, 1);
+            const wedge = triWave(a, corners, shift);
+            const crease = 0.5 + 0.5 * Math.sin(a * corners + shift * Math.PI * 2);
 
-            const s = clamp((y - WAIST_Y) / Math.max(0.25, topY - WAIST_Y), 0, 1);
-            const waveOut = isInner
-              ? 0.016 * (1 + Math.sin(a * 7 + 0.4)) * s
-              : 0.024 * (1 + Math.sin(a * 5 + 1.1)) * s;
+            // Спереди край низко (0.04..0.10), по бокам/сзади красивые острые уголки до 0.34..0.44
+            const rimY = isOuter
+              ? -0.02 + 0.18 * uBack + 0.16 * Math.pow(wedge, 1.35) * (0.45 + 0.55 * uBack)
+              :  0.04 + 0.14 * uBack + 0.09 * Math.pow(wedge, 1.25) * (0.40 + 0.60 * uBack);
 
-            const r = isInner
-              ? rBase + 0.04 + waveOut
-              : rBase + 0.14 + 0.055 * s + waveOut;
+            const y = lerp(WAIST_Y, rimY, Math.pow(s, 0.94));
+            const r = rAvg + (isOuter ? 0.068 * wedge * s : 0.036 * crease * s) + (isOuter ? 0.04 : 0);
 
-            const distFromTop = topY - y;
-            const edgeGlow = smoothstep(0.14, 0.0, distFromTop) * 0.36;
-            const crease = isInner
-              ? 0.5 + 0.5 * Math.sin(a * 7 + 0.4)
-              : 0.5 + 0.5 * Math.sin(a * 5 + 1.1);
-            const innerShade = isInner ? smoothstep(0.0, 0.7, (1 - Math.sin(a)) * 0.5) * -0.10 : 0;
-            const tone = clamp(0.24 + 0.36 * crease + 0.22 * s + edgeGlow + innerShade, 0.10, 1);
+            const edgeGlow = smoothstep(0.76, 1.0, s) * 0.42;
+            const tCol = clamp(0.18 + 0.40 * crease + 0.24 * s + edgeGlow + (isOuter ? -0.04 : 0.08), 0.10, 1);
 
-            let cr, cg, cb;
-            if (isInner) {
-              cr = lerp(108, 232, tone);
-              cg = lerp(70, 180, tone);
-              cb = lerp(88, 196, tone);
-            } else {
-              cr = lerp(86, 200, tone);
-              cg = lerp(62, 152, tone);
-              cb = lerp(76, 168, tone);
-            }
+            const cr = lerp(112, 246, tCol);
+            const cg = lerp(64, 198, tCol);
+            const cb = lerp(84, 214, tCol);
 
-            addPaperPt(
+            pushPt(
               r * Math.cos(a), y, r * Math.sin(a),
-              Math.cos(a), -0.24 + 0.20 * s, Math.sin(a),
+              Math.cos(a), -0.32 + 0.18 * s, Math.sin(a),
               cr, cg, cb,
-              CONFIG.paperWords[(lRow * 7 + j) % CONFIG.paperWords.length],
-              0.20 + sApprox * 0.26 + (isInner ? 0 : 0.03)
+              nextPaperChar(),
+              0.18 + s * 0.24 + (isOuter ? 0.02 : 0),
+              4, 0.050, 0.12, 0, 0
             );
           }
-          lRow++;
         }
       }
     }
 
+    // 2. Атласная жемчужно-белая лента и пышный бант
     function buildRibbon() {
       const y0 = WAIST_Y;
-      for (let i = 0; i < 5; i++) {
-        const y = y0 + (i - 2) * 0.026;
-        for (let j = 0; j < 66; j++) {
-          const a = (j / 66) * Math.PI * 2;
-          const r = 0.258 + 0.008 * Math.sin(a * 7);
-          addRibbonPt(r * Math.cos(a), y, r * Math.sin(a), Math.cos(a), 0, Math.sin(a), 252, 238, 244, "=", 0.30);
+      for (let i = 0; i < 6; i++) {
+        const y = y0 + (i - 2.5) * 0.024;
+        for (let j = 0; j < 72; j++) {
+          const a = (j / 72) * Math.PI * 2;
+          const r = 0.236 + 0.008 * Math.sin(a * 6);
+          pushPt(r * Math.cos(a), y, r * Math.sin(a), Math.cos(a), 0, Math.sin(a), 248, 240, 244, "=", 0.28, 5, 0.040, 0.48, 0, 0);
         }
       }
+      // Узелок
       for (let i = -2; i <= 2; i++) {
         for (let j = -2; j <= 2; j++) {
-          addRibbonPt(i * 0.020, y0 + j * 0.020, 0.312 + (8 - i * i - j * j) * 0.003, 0, 0, 1, 255, 246, 250, "*", 0.32);
+          pushPt(i * 0.019, y0 + j * 0.019, 0.288 + (8 - i * i - j * j) * 0.003, 0, 0, 1, 255, 248, 252, "*", 0.30, 5, 0.036, 0.52, 0, 0);
         }
       }
+      // Петли банта и длинные ленты
       for (let side = -1; side <= 1; side += 2) {
-        for (let i = 0; i <= 18; i++) {
-          const u = i / 18;
+        for (let i = 0; i <= 20; i++) {
+          const u = i / 20;
           const ang = u * Math.PI * 2;
-          const lx = side * (0.045 + 0.22 * Math.pow(Math.sin(u * Math.PI), 0.72));
-          const ly = y0 + 0.072 * Math.sin(ang) + 0.01;
-          const lz = 0.300 + 0.062 * Math.sin(u * Math.PI);
+          const lx = side * (0.045 + 0.24 * Math.pow(Math.sin(u * Math.PI), 0.72));
+          const ly = y0 + 0.085 * Math.sin(ang) + 0.01;
+          const lz = 0.278 + 0.068 * Math.sin(u * Math.PI);
           for (let w = -1; w <= 1; w++) {
-            addRibbonPt(lx, ly + w * 0.020, lz + Math.abs(w) * 0.008, side * 0.2, 0.15, 1, 252, 238, 244, "~", 0.32);
+            pushPt(lx, ly + w * 0.022, lz + Math.abs(w) * 0.008, side * 0.2, 0.15, 1, 252, 242, 246, "~", 0.30, 5, 0.040, 0.46, 0, 0);
           }
         }
-        for (let s = 0; s <= 18; s++) {
-          const t = s / 18;
-          const tx = side * (0.048 + t * 0.18 + Math.sin(t * 5.0) * 0.020);
-          const ty = y0 - t * 0.46;
-          const tz = 0.314 + t * 0.055;
-          addRibbonPt(tx - 0.014, ty, tz, 0, 0, 1, 246, 230, 238, "|", 0.33 + t * 0.03, 0.05 * t, side * 1.4);
-          addRibbonPt(tx + 0.014, ty, tz, 0, 0, 1, 246, 230, 238, "|", 0.33 + t * 0.03, 0.05 * t, side * 1.4);
+        for (let s = 0; s <= 22; s++) {
+          const t = s / 22;
+          const tx = side * (0.052 + t * 0.20 + Math.sin(t * 4.8) * 0.024);
+          const ty = y0 - t * 0.56;
+          const tz = 0.29 + t * 0.16;
+          pushPt(tx - 0.016, ty, tz, 0, 0, 1, 246, 234, 240, "|", 0.31 + t * 0.03, 5, 0.038, 0.38, 0.06 * t, side * 1.4);
+          pushPt(tx + 0.016, ty, tz, 0, 0, 1, 246, 234, 240, "|", 0.31 + t * 0.03, 5, 0.038, 0.38, 0.06 * t, side * 1.4);
         }
       }
     }
 
-    function buildStem(bx, by, bz, orderBase, seed) {
-      const steps = 14;
-      const cx = bx * 0.28;
-      const cy = lerp(WAIST_Y, by, 0.52);
-      const cz = bz * 0.28;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const it = 1 - t;
-        const x = 2 * it * t * cx + t * t * bx;
-        const y = it * it * WAIST_Y + 2 * it * t * cy + t * t * by;
-        const z = 2 * it * t * cz + t * t * bz;
-        const shade = 0.36 + 0.48 * t;
-        addFoliagePt(x, y, z, 0, 0.2, 0.9, lerp(30, 82, shade), lerp(84, 166, shade), lerp(44, 84, shade), "|", orderBase + t * 0.05, 0.16 * t, seed, 0.16);
-      }
-    }
-
-    function buildTulipLeaf(ox, oy, oz, dx, dy, dz, len, wid, orderBase, seed) {
-      const { up, right, fwd } = basisFromUp(dx, dy, dz);
-      const ns = 10, nu = 3;
-      for (let i = 0; i <= ns; i++) {
-        const s = i / ns;
-        const hw = wid * Math.sin(Math.pow(s, 0.72) * Math.PI);
-        const reach = len * s;
-        for (let j = -nu; j <= nu; j++) {
-          const u = j / nu;
-          const fold = 0.025 * len * Math.abs(u) * Math.sin(s * Math.PI);
-          let x = ox + right[0] * (u * hw) + up[0] * reach + fwd[0] * fold;
-          let y = oy + right[1] * (u * hw) + up[1] * reach + fwd[1] * fold;
-          let z = oz + right[2] * (u * hw) + up[2] * reach + fwd[2] * fold;
-
-          const a = Math.atan2(z, x);
-          if (y < getInnerLipY(a) + 0.04) {
-            const maxR = Math.max(0.05, getPaperInnerR(y) - 0.16);
-            const rr = Math.hypot(x, z);
-            if (rr > maxR) {
-              const k = maxR / rr;
-              x *= k; z *= k;
-            }
-          }
-
-          const shade = clamp(0.32 + 0.48 * s + (1 - Math.abs(u)) * 0.20, 0, 1);
-          addFoliagePt(
-            x, y, z,
-            fwd[0] * 0.78 + right[0] * (-u * 0.25),
-            fwd[1] * 0.78 + up[1] * 0.28,
-            fwd[2] * 0.78 + right[2] * (-u * 0.25),
-            lerp(26, 96, shade),
-            lerp(76, 174, shade),
-            lerp(44, 96, shade),
-            nextLeafChar(),
-            orderBase + s * 0.06,
-            0.20 * s, seed, 0.22
+    // 3. Плотная зелёная подушка прямо под шапкой тюльпанов (убирает чёрные щели у края бумаги!)
+    function buildGreenBed() {
+      // Купол-подложка из сочной зелени внутри воротника
+      for (let r = 0.06; r <= 1.04; r += 0.068) {
+        const cols = Math.max(10, Math.round((2 * Math.PI * r) / 0.065));
+        for (let j = 0; j < cols; j++) {
+          const a = (j / cols) * Math.PI * 2 + (rand() - 0.5) * 0.08;
+          const u = r / 1.04;
+          const y = 0.56 - 0.48 * u * u + (rand() - 0.5) * 0.03;
+          const sh = clamp(0.32 + 0.42 * (1 - u) + (rand() - 0.5) * 0.18, 0.15, 0.95);
+          pushPt(
+            r * Math.cos(a), y, r * Math.sin(a),
+            Math.cos(a) * 0.5, 0.85, Math.sin(a) * 0.5,
+            lerp(24, 62, sh), lerp(56, 118, sh), lerp(30, 56, sh),
+            nextLeafChar(), 0.40 + (1 - u) * 0.06, 1, 0.072, 0.18, 0, 0
           );
         }
       }
-    }
 
-    function buildEucalyptus(ox, oy, oz, dx, dy, dz, len, orderBase, seed) {
-      const { up, right, fwd } = basisFromUp(dx, dy, dz);
-      const count = 6;
-      for (let k = 1; k <= count; k++) {
-        const t = k / count;
-        const side = k % 2 === 0 ? 1 : -1;
-        const sx = ox + up[0] * len * t;
-        const sy = oy + up[1] * len * t;
-        const sz = oz + up[2] * len * t;
-        addFoliagePt(sx, sy, sz, up[0], up[1], up[2], 70, 122, 104, "/", orderBase + t * 0.04, 0.22 * t, seed, 0.12);
-
-        const lx0 = sx + right[0] * side * 0.072 + fwd[0] * 0.015;
-        const ly0 = sy + right[1] * side * 0.072 + fwd[1] * 0.015;
-        const lz0 = sz + right[2] * side * 0.072 + fwd[2] * 0.015;
-        const rad = 0.056 * (1.06 - t * 0.28);
-        for (let r = 0; r < 10; r++) {
-          const ang = (r / 10) * Math.PI * 2;
-          const rr = rad * (r < 3 ? 0.48 : 0.96);
-          let px = lx0 + right[0] * Math.cos(ang) * rr + up[0] * Math.sin(ang) * rr;
-          let py = ly0 + right[1] * Math.cos(ang) * rr + up[1] * Math.sin(ang) * rr;
-          let pz = lz0 + right[2] * Math.cos(ang) * rr + up[2] * Math.sin(ang) * rr;
-          const a = Math.atan2(pz, px);
-          if (py < getInnerLipY(a) + 0.04) {
-            const maxR = Math.max(0.05, getPaperInnerR(py) - 0.16);
-            const dist = Math.hypot(px, pz);
-            if (dist > maxR) {
-              const sc = maxR / dist;
-              px *= sc; pz *= sc;
-            }
+      // 18 коротких широких листьев тюльпана, красиво выглядывающих вдоль розовой кромки бумаги
+      const leafCount = 18;
+      for (let k = 0; k < leafCount; k++) {
+        const a = (k / leafCount) * Math.PI * 2 + (rand() - 0.5) * 0.12;
+        const ox = Math.cos(a) * 0.86;
+        const oz = Math.sin(a) * 0.86;
+        const oy = 0.16;
+        const { up, right, fwd } = basisFromUp(Math.cos(a) * 0.78, 0.62, Math.sin(a) * 0.78);
+        const len = 0.42 + rand() * 0.10;
+        const wid = 0.095;
+        const seed = rand() * Math.PI * 2;
+        for (let i = 0; i <= 7; i++) {
+          const s = i / 7;
+          const hw = wid * Math.sin(Math.pow(s, 0.72) * Math.PI);
+          for (let j = -2; j <= 2; j++) {
+            const u = j / 2;
+            const lx = u * hw, ly = len * s, lz = 0.025 * Math.abs(u);
+            const x = ox + right[0] * lx + up[0] * ly + fwd[0] * lz;
+            const y = oy + right[1] * lx + up[1] * ly + fwd[1] * lz;
+            const z = oz + right[2] * lx + up[2] * ly + fwd[2] * lz;
+            const shade = clamp(0.28 + 0.58 * s + (1 - Math.abs(u)) * 0.16, 0, 1);
+            pushPt(
+              x, y, z, fwd[0], fwd[1] + 0.3, fwd[2],
+              lerp(28, 102, shade), lerp(76, 168, shade), lerp(40, 84, shade),
+              nextLeafChar(), 0.44 + s * 0.06, 1, 0.056, 0.24, 0.14 * s, seed
+            );
           }
-          addFoliagePt(
-            px, py, pz,
-            fwd[0], fwd[1] + 0.3, fwd[2],
-            lerp(78, 162, 0.4 + 0.5 * Math.sin(ang)),
-            lerp(132, 212, 0.4 + 0.5 * Math.sin(ang)),
-            lerp(116, 194, 0.4 + 0.5 * Math.sin(ang)),
-            "o",
-            orderBase + t * 0.05,
-            0.22 * t, seed, 0.22
-          );
         }
       }
     }
 
-    function buildBabyBreath(ox, oy, oz, orderBase, seed) {
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * Math.PI * 2 + rand() * 0.5;
-        const r = 0.018 + rand() * 0.036;
-        addFoliagePt(
-          ox + r * Math.cos(a),
-          oy + (rand() - 0.5) * 0.036,
-          oz + r * Math.sin(a),
-          0, 0.9, 0.4,
-          252, 244, 246,
-          i % 2 === 0 ? "*" : "+",
-          orderBase + rand() * 0.03,
-          0.22, seed, 0.34
-        );
-      }
-    }
-
+    // 4. Сочные палитры тюльпанов (4 гармоничных оттенка с кремовыми краями и ягодной глубиной)
     const PALETTES = {
-      raspberry: { base: [154, 14, 66],  mid: [255, 62, 138],  rim: [255, 222, 240] },
-      peony:     { base: [188, 52, 104], mid: [255, 144, 192], rim: [255, 242, 248] },
-      peach:     { base: [200, 74, 64],  mid: [255, 176, 140], rim: [255, 244, 226] },
-      ivory:     { base: [178, 140, 150],mid: [250, 232, 230], rim: [255, 248, 250] }
+      pink:    { base: [138, 18, 66],  mid: [242, 92, 152], rim: [255, 228, 240] },
+      crimson: { base: [98, 12, 46],   mid: [216, 42, 110], rim: [255, 192, 222] },
+      blush:   { base: [164, 58, 72],  mid: [248, 154, 158],rim: [255, 240, 226] },
+      cream:   { base: [138, 122, 114],mid: [236, 218, 212],rim: [255, 210, 228] }
     };
 
-    function relaxTulips(specs) {
-      for (let iter = 0; iter < 50; iter++) {
-        for (let i = 0; i < specs.length; i++) {
-          for (let j = i + 1; j < specs.length; j++) {
-            const a = specs[i], b = specs[j];
-            const minD = 0.44 * (a.size + b.size) + 0.07;
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const dz = b.z - a.z;
-            const d = Math.hypot(dx, dy, dz) || 0.001;
-            if (d < minD) {
-              const push = (minD - d) * 0.52;
-              const nx = dx / d, ny = dy / d, nz = dz / d;
-              if (!a.lock) { a.x -= nx * push; a.y -= ny * push * 0.5; a.z -= nz * push; }
-              if (!b.lock) { b.x += nx * push; b.y += ny * push * 0.5; b.z += nz * push; }
-            }
-          }
-        }
-        for (const t of specs) {
-          const ang = Math.atan2(t.z, t.x);
-          const lipY = getInnerLipY(ang);
-          const budR = 0.36 * t.size;
-          if (t.y - budR < lipY + 0.06) {
-            const maxR = Math.max(0.10, getPaperInnerR(t.y - budR * 0.5) - budR - 0.14);
-            const r = Math.hypot(t.x, t.z);
-            if (r > maxR) {
-              const k = maxR / r;
-              t.x *= k; t.z *= k;
-            }
-          }
-          t.y = clamp(t.y, 0.38, 1.08);
-        }
-      }
-    }
-
+    // 5. Скульптурный тюльпан-бокал (плотные перекрывающиеся 6 лепестков + тычинки + роса)
     function buildTulip(spec) {
-      const { x: cx, y: cy, z: cz, dx, dy, dz, size, op: openness, pal: paletteKey, hero: isHero, order: orderBase } = spec;
+      const { x: cx, y: cy, z: cz, dx, dy, dz, size, op: openness, pal: paletteKey, hero: isHero, order: orderBase, aoDome } = spec;
       const { up, right, fwd } = basisFromUp(dx, dy, dz);
 
-      const ox = cx - up[0] * (size * 0.44);
-      const oy = cy - up[1] * (size * 0.44);
-      const oz = cz - up[2] * (size * 0.44);
-
-      const seed = rand() * Math.PI * 2;
-      buildStem(ox, oy, oz, orderBase - 0.14, seed);
+      // Основание бутона смещено назад от его геометрического центра
+      const ox = cx - up[0] * (size * 0.42);
+      const oy = cy - up[1] * (size * 0.42);
+      const oz = cz - up[2] * (size * 0.42);
 
       const pal = PALETTES[paletteKey];
-      const ns = isHero ? 12 : 9;
-      const nu = isHero ? 5 : 4;
-      const spin = isHero ? 0.42 : rand() * Math.PI;
-      const stepWorld = size * (isHero ? 0.052 : 0.064);
-      const localWordOffset = Math.floor(rand() * PHRASE_STREAM.length);
+      const seed = rand() * Math.PI * 2;
+      const ns = isHero ? 13 : 9;
+      const nu = isHero ? 5 : 3; // (2*nu+1) точек по ширине лепестка
+      const spin = isHero ? 0.50 : rand() * Math.PI;
+      const stepWorld = size * (isHero ? 0.058 : 0.072);
+      const wordOffset = Math.floor(rand() * PHRASE_STREAM.length);
 
       for (let p = 0; p < 6; p++) {
         const isInner = p % 2 === 1;
         const phi = spin + (p / 6) * Math.PI * 2;
-        const rBase = isInner ? 0.018 : 0.036;
+        const rBase = isInner ? 0.018 : 0.038;
 
         for (let i = 0; i <= ns; i++) {
           const s = i / ns;
+          // Полный округлый бокал тюльпана
           const swell = Math.sin(Math.pow(s, 0.72) * Math.PI * 0.90);
-          const cupFlare = lerp(0.04, 0.17, openness) * s;
-          const tipCurl = lerp(-0.08, 0.08, openness) * Math.pow(s, 2.4);
-          const rad = size * (rBase + 0.21 * swell + cupFlare + tipCurl);
-          const height = size * (0.94 * s - 0.09 * openness * Math.pow(s, 2.4));
+          const flare = lerp(0.06, 0.16, openness) * s;
+          const tipCurl = lerp(-0.08, 0.07, openness) * Math.pow(s, 2.35);
+          const rad = size * (rBase + 0.24 * swell + flare + tipCurl);
+          const height = size * (0.90 * s - 0.07 * openness * Math.pow(s, 2.4));
 
-          const angHalf = (isInner ? 0.58 : 0.62) * Math.pow(Math.sin(Math.PI * s), 0.62) * (0.80 + 0.22 * s);
-          const rowStart = (localWordOffset + i * 7 + p * 15) % PHRASE_STREAM.length;
+          // Широкие перекрывающиеся лепестки — без дыр между ними!
+          const angHalf = (isInner ? 0.65 : 0.69) * Math.pow(Math.sin(Math.PI * s), 0.58) * (0.82 + 0.20 * s);
+          const rowStart = (wordOffset + i * 7 + p * 13) % PHRASE_STREAM.length;
 
           for (let j = 0; j <= nu * 2; j++) {
             const u = j / nu - 1;
             const ang = phi + u * angHalf;
-            const midBulge = 0.028 * size * (1 - u * u) * Math.sin(s * Math.PI * 0.94);
-            const petalR = rad + midBulge;
+            const bulge = 0.034 * size * (1 - u * u) * Math.sin(s * Math.PI * 0.94);
+            const petalR = rad + bulge;
 
             const lx = Math.cos(ang) * petalR;
             const lz = Math.sin(ang) * petalR;
@@ -1943,211 +1635,233 @@
             const y = oy + right[1] * lx + up[1] * ly + fwd[1] * lz;
             const z = oz + right[2] * lx + up[2] * ly + fwd[2] * lz;
 
-            const nlx = Math.cos(ang) - Math.sin(ang) * u * 0.24;
-            const nlz = Math.sin(ang) + Math.cos(ang) * u * 0.24;
-            const nly = 0.34 - 0.40 * s * openness;
+            const nlx = Math.cos(ang) - Math.sin(ang) * u * 0.22;
+            const nlz = Math.sin(ang) + Math.cos(ang) * u * 0.22;
+            const nly = 0.36 - 0.38 * s * openness;
             const nx = right[0] * nlx + up[0] * nly + fwd[0] * nlz;
             const ny = right[1] * nlx + up[1] * nly + fwd[1] * nlz;
             const nz = right[2] * nlx + up[2] * nly + fwd[2] * nlz;
 
-            const baseMix = 1 - smoothstep(0.0, 0.28, s);
-            const rimMix = clamp(smoothstep(0.68, 0.98, s) + smoothstep(0.68, 0.98, Math.abs(u)) * 0.30, 0, 1);
-            const innerShade = isInner ? 0.93 : 1.0;
+            // Градиент + AO (глубокое донце, яркая середина, светлая кайма лепестка)
+            const baseMix = 1 - smoothstep(0.0, 0.30, s);
+            const rimMix = clamp(smoothstep(0.66, 0.97, s) + smoothstep(0.72, 0.98, Math.abs(u)) * 0.32, 0, 1);
+            const cupAO = (0.72 + 0.30 * Math.pow(s, 0.65)) * (isInner ? 0.94 : 1.0) * aoDome;
 
             let cr = lerp(pal.mid[0], pal.base[0], baseMix);
             let cg = lerp(pal.mid[1], pal.base[1], baseMix);
             let cb = lerp(pal.mid[2], pal.base[2], baseMix);
 
-            cr = lerp(cr, pal.rim[0], rimMix * 0.85) * innerShade;
-            cg = lerp(cg, pal.rim[1], rimMix * 0.85) * innerShade;
-            cb = lerp(cb, pal.rim[2], rimMix * 0.85) * innerShade;
+            cr = lerp(cr, pal.rim[0], rimMix * 0.88) * cupAO;
+            cg = lerp(cg, pal.rim[1], rimMix * 0.88) * cupAO;
+            cb = lerp(cb, pal.rim[2], rimMix * 0.88) * cupAO;
 
             const calyx = 1 - smoothstep(0.0, 0.14, s);
-            cr = lerp(cr, 156, calyx * 0.40);
-            cg = lerp(cg, 198, calyx * 0.40);
-            cb = lerp(cb, 122, calyx * 0.35);
+            cr = lerp(cr, 142, calyx * 0.38);
+            cg = lerp(cg, 186, calyx * 0.38);
+            cb = lerp(cb, 114, calyx * 0.32);
 
             const ch = PHRASE_STREAM[(rowStart + j) % PHRASE_STREAM.length];
-            addFlowerPt(x, y, z, nx, ny, nz, cr, cg, cb, ch, orderBase + s * 0.08 + (rand() - 0.5) * 0.01, stepWorld, isHero ? 0.26 : 0.18, 0.16, seed);
+            pushPt(
+              x, y, z, nx, ny, nz, cr, cg, cb, ch === " " ? "·" : ch,
+              orderBase + s * 0.08 + (rand() - 0.5) * 0.01,
+              1, stepWorld, isHero ? 0.24 : 0.16, 0.12, seed
+            );
 
-            if (s > 0.65 && s < 0.94 && Math.abs(u) > 0.45 && rand() > (isHero ? 0.972 : 0.992)) {
-              dewdrops.push({ x, y, z, phase: rand() * Math.PI * 2, sway: 0.16, seed });
+            if (s > 0.70 && s < 0.96 && Math.abs(u) > 0.42 && rand() > (isHero ? 0.972 : 0.992)) {
+              dewdrops.push({ x, y, z, phase: rand() * Math.PI * 2, sway: 0.12, seed });
             }
           }
         }
       }
 
+      // Светящиеся золотые тычинки и пестик внутри раскрытых бутонов
       if (openness >= 0.56) {
         for (let k = 0; k < 6; k++) {
-          const ang = spin + (k / 6) * Math.PI * 2 + 0.25;
+          const ang = spin + (k / 6) * Math.PI * 2 + 0.28;
           const rdx = Math.cos(ang), rdz = Math.sin(ang);
           for (let s = 0; s <= 4; s++) {
             const t = s / 4;
-            const rad = size * (0.028 + 0.10 * t);
+            const rad = size * (0.03 + 0.11 * t);
             const h = size * (0.14 + 0.40 * t);
             const lx = rdx * rad, lz = rdz * rad, ly = h;
             const x = ox + right[0] * lx + up[0] * ly + fwd[0] * lz;
             const y = oy + right[1] * lx + up[1] * ly + fwd[1] * lz;
             const z = oz + right[2] * lx + up[2] * ly + fwd[2] * lz;
-            const isTip = t > 0.72;
-            addFlowerPt(
+            const isTip = t > 0.70;
+            pushPt(
               x, y, z, up[0], up[1], up[2],
-              isTip ? 255 : 246, isTip ? 210 : 228, isTip ? 92 : 140,
-              isTip ? "✦" : ":",
-              orderBase + 0.08, 0.036, 0.35, 0.16, seed
+              isTip ? 255 : 244, isTip ? 206 : 224, isTip ? 76 : 122,
+              isTip ? "*" : ":", orderBase + 0.09, 1, 0.042, 0.34, 0.12, seed
             );
           }
         }
         for (let s = 0; s <= 4; s++) {
-          const t = s / 4;
-          const ly = size * (0.14 + 0.38 * t);
-          addFlowerPt(ox + up[0] * ly, oy + up[1] * ly, oz + up[2] * ly, up[0], up[1], up[2], 150, 212, 126, "!", orderBase + 0.08, 0.036, 0.26, 0.16, seed);
+          const t = s / 4, ly = size * (0.14 + 0.38 * t);
+          pushPt(ox + up[0] * ly, oy + up[1] * ly, oz + up[2] * ly, up[0], up[1], up[2], 144, 212, 118, "!", orderBase + 0.09, 1, 0.042, 0.26, 0.12, seed);
         }
       }
     }
 
+    // 6. Нежные белые облачка гипсофилы между бутонами
+    function buildBabyBreath(ox, oy, oz, orderBase) {
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + rand() * 0.5;
+        const r = 0.02 + rand() * 0.042;
+        pushPt(
+          ox + r * Math.cos(a), oy + (rand() - 0.5) * 0.036, oz + r * Math.sin(a),
+          0, 0.9, 0.4, 250, 244, 242, i % 2 === 0 ? "*" : "+",
+          orderBase + rand() * 0.03, 1, 0.046, 0.35, 0.10, rand() * 6
+        );
+      }
+    }
+
+    // ---- СОБИРАЕМ ПЫШНУЮ 29-ТЮЛЬПАНОВУЮ ПОЛУСФЕРУ ----
     buildPaper();
     buildRibbon();
+    buildGreenBed();
 
-    const tulipSpecs = [
-      { x:  0.00, y: 1.02, z: -0.02, dx:  0.00, dy: 0.99, dz:  0.14, size: 0.39, op: 0.68, pal: "raspberry", hero: false, order: 0.78, lock: true },
-      { x:  0.00, y: 0.68, z:  0.44, dx:  0.00, dy: 0.78, dz:  0.62, size: 0.42, op: 0.85, pal: "peony",     hero: true,  order: 0.72, lock: true },
-      { x:  0.42, y: 0.78, z:  0.14, dx:  0.34, dy: 0.92, dz:  0.18, size: 0.37, op: 0.68, pal: "peach",     hero: false, order: 0.70 },
-      { x:  0.26, y: 0.84, z: -0.36, dx:  0.22, dy: 0.95, dz: -0.22, size: 0.36, op: 0.56, pal: "ivory",     hero: false, order: 0.68 },
-      { x: -0.26, y: 0.84, z: -0.36, dx: -0.22, dy: 0.95, dz: -0.22, size: 0.36, op: 0.56, pal: "peony",     hero: false, order: 0.69 },
-      { x: -0.42, y: 0.78, z:  0.14, dx: -0.34, dy: 0.92, dz:  0.18, size: 0.37, op: 0.66, pal: "raspberry", hero: false, order: 0.71 },
-      { x:  0.42, y: 0.44, z:  0.60, dx:  0.30, dy: 0.82, dz:  0.48, size: 0.37, op: 0.68, pal: "raspberry", hero: true,  order: 0.62 },
-      { x: -0.42, y: 0.44, z:  0.60, dx: -0.30, dy: 0.82, dz:  0.48, size: 0.37, op: 0.66, pal: "ivory",     hero: true,  order: 0.63 },
-      { x:  0.80, y: 0.56, z:  0.08, dx:  0.36, dy: 0.93, dz:  0.06, size: 0.36, op: 0.60, pal: "peony",     hero: false, order: 0.64 },
-      { x: -0.80, y: 0.56, z:  0.08, dx: -0.36, dy: 0.93, dz:  0.06, size: 0.36, op: 0.60, pal: "peach",     hero: false, order: 0.65 },
-      { x:  0.58, y: 0.62, z: -0.56, dx:  0.28, dy: 0.92, dz: -0.26, size: 0.36, op: 0.52, pal: "peach",     hero: false, order: 0.66 },
-      { x: -0.58, y: 0.62, z: -0.56, dx: -0.28, dy: 0.92, dz: -0.26, size: 0.36, op: 0.52, pal: "raspberry", hero: false, order: 0.67 },
-      { x:  0.00, y: 0.68, z: -0.72, dx:  0.00, dy: 0.94, dz: -0.34, size: 0.36, op: 0.54, pal: "ivory",     hero: false, order: 0.64 }
-    ];
+    const PALS = ["pink", "cream", "crimson", "blush"];
+    const tulipSpecs = [];
 
-    relaxTulips(tulipSpecs);
-    const HERO_TULIP = { x: tulipSpecs[1].x, y: tulipSpecs[1].y, z: tulipSpecs[1].z };
-    const CROWN_TULIP = { x: tulipSpecs[0].x, y: tulipSpecs[0].y, z: tulipSpecs[0].z };
+    // Ring 0 — верхушка купола (1 крупный тюльпан)
+    tulipSpecs.push({
+      x: 0.0, y: 1.12, z: 0.0,
+      dx: 0.0, dy: 0.98, dz: 0.20,
+      size: 0.47, op: 0.72, pal: "pink",
+      hero: true, order: 0.80, aoDome: 1.04
+    });
 
-    for (const spec of tulipSpecs) buildTulip(spec);
-
-    const leaves = [
-      [-0.22, -0.02,  0.28, -0.30, 0.88,  0.36, 0.44, 0.085],
-      [ 0.22, -0.02,  0.28,  0.30, 0.88,  0.36, 0.44, 0.085],
-      [-0.36,  0.12,  0.06, -0.34, 0.93,  0.14, 0.46, 0.085],
-      [ 0.36,  0.12,  0.06,  0.34, 0.93,  0.14, 0.46, 0.085],
-      [-0.20,  0.14, -0.24, -0.22, 0.96, -0.14, 0.52, 0.090],
-      [ 0.20,  0.14, -0.24,  0.22, 0.96, -0.14, 0.52, 0.090],
-      [ 0.00,  0.18, -0.32,  0.00, 0.97, -0.18, 0.56, 0.090],
-      [ 0.00,  0.02,  0.24,  0.00, 0.90,  0.42, 0.38, 0.080]
-    ];
-    for (const [ox, oy, oz, dx, dy, dz, len, wid] of leaves) {
-      buildTulipLeaf(ox, oy, oz, dx, dy, dz, len, wid, 0.42 + rand() * 0.08, rand() * Math.PI * 2);
+    // Ring 1 — верхний ярус (6 тюльпанов)
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2;
+      const r = 0.47, y = 1.00;
+      tulipSpecs.push({
+        x: Math.cos(a) * r, y, z: Math.sin(a) * r,
+        dx: Math.cos(a) * 0.36, dy: 0.93, dz: Math.sin(a) * 0.36,
+        size: 0.44, op: 0.68, pal: PALS[(k + 1) % 4],
+        hero: false, order: 0.72 + (k % 3) * 0.02, aoDome: 1.02
+      });
     }
 
-    const eucs = [
-      [-0.48, 0.38, -0.24, -0.28, 0.95, -0.10, 0.58],
-      [ 0.48, 0.38, -0.24,  0.28, 0.95, -0.10, 0.58],
-      [-0.26, 0.46, -0.46, -0.14, 0.97, -0.14, 0.62],
-      [ 0.26, 0.46, -0.46,  0.14, 0.97, -0.14, 0.62]
-    ];
-    for (const [ox, oy, oz, dx, dy, dz, len] of eucs) {
-      buildEucalyptus(ox, oy, oz, dx, dy, dz, len, 0.46 + rand() * 0.08, rand() * Math.PI * 2);
+    // Ring 2 — средний ярус (10 тюльпанов), k = 2 смотрит ровно в камеру (+Z) -> HERO!
+    for (let k = 0; k < 10; k++) {
+      const a = (18 + k * 36) * (Math.PI / 180);
+      const r = 0.84, y = 0.69;
+      const isHero = k === 2;
+      tulipSpecs.push({
+        x: Math.cos(a) * r, y, z: Math.sin(a) * r,
+        dx: Math.cos(a) * (isHero ? 0.0 : 0.62),
+        dy: isHero ? 0.56 : 0.78,
+        dz: Math.sin(a) * (isHero ? 0.83 : 0.62),
+        size: isHero ? 0.51 : 0.45,
+        op: isHero ? 0.92 : (0.58 + (k % 3) * 0.09),
+        pal: isHero ? "pink" : (k === 1 || k === 3 ? "cream" : PALS[(k + 2) % 4]),
+        hero: isHero || k === 1 || k === 3,
+        order: isHero ? 0.76 : (0.64 + (k % 4) * 0.02),
+        aoDome: isHero ? 1.06 : 0.96
+      });
     }
 
-    const fillers = [
-      [-0.22, 0.56, 0.42], [0.22, 0.56, 0.42],
-      [-0.58, 0.66, 0.32], [0.58, 0.66, 0.32],
-      [-0.42, 0.78, -0.18],[0.42, 0.78, -0.18],
-      [-0.18, 0.90, -0.16],[0.18, 0.90, -0.16],
-      [-0.32, 0.76, -0.56],[0.32, 0.76, -0.56]
-    ];
-    for (const [fx, fy, fz] of fillers) {
-      buildBabyBreath(fx, fy, fz, 0.82, rand() * Math.PI * 2);
+    // Ring 3 — нижний венец над розовой бумагой (12 тюльпанов)
+    for (let k = 0; k < 12; k++) {
+      const a = (15 + k * 30) * (Math.PI / 180);
+      const r = 1.02, y = 0.34;
+      tulipSpecs.push({
+        x: Math.cos(a) * r, y, z: Math.sin(a) * r,
+        dx: Math.cos(a) * 0.80, dy: 0.60, dz: Math.sin(a) * 0.80,
+        size: 0.45, op: 0.60 + (k % 3) * 0.08,
+        pal: PALS[(k + 3) % 4],
+        hero: false, order: 0.56 + (k % 4) * 0.02, aoDome: 0.89
+      });
     }
 
+    const HERO_TULIP = tulipSpecs[1 + 6 + 2]; // Ring 2, facing +Z
+    const CROWN_TULIP = tulipSpecs[0];
+    for (const sp of tulipSpecs) buildTulip(sp);
+
+    // Гипсофила в зазорах между ярусами
+    for (let k = 0; k < 6; k++) {
+      const a = (30 + k * 60) * (Math.PI / 180);
+      buildBabyBreath(Math.cos(a) * 0.36, 1.12, Math.sin(a) * 0.36, 0.82);
+    }
+    for (let k = 0; k < 10; k++) {
+      const a = (k * 36) * (Math.PI / 180);
+      buildBabyBreath(Math.cos(a) * 0.72, 0.90, Math.sin(a) * 0.72, 0.82);
+    }
+    for (let k = 0; k < 12; k++) {
+      const a = (k * 30) * (Math.PI / 180);
+      buildBabyBreath(Math.cos(a) * 0.98, 0.54, Math.sin(a) * 0.98, 0.82);
+    }
+
+    // Синяя бабочка Морфо
     const butterflyPts = [];
     for (let side = -1; side <= 1; side += 2) {
-      for (let i = 0; i < 105; i++) {
+      for (let i = 0; i < 120; i++) {
         const u = Math.sqrt(rand());
         const ang = lerp(-0.22, 1.08, rand());
-        const span = 0.22 * (0.72 + 0.36 * Math.sin(ang * 1.6));
+        const span = 0.25 * (0.72 + 0.36 * Math.sin(ang * 1.6));
         const wx = side * (0.015 + u * span * Math.cos(ang * 0.45));
         const wy = u * span * Math.sin(ang) * 0.78 + 0.02;
         const rim = u > 0.84;
         butterflyPts.push({
           side, x: wx, y: wy, z: 0,
-          r: rim ? (rand() > 0.82 ? 236 : 16) : lerp(22, 82, 1 - u * 0.5),
-          g: rim ? (rand() > 0.82 ? 244 : 28) : lerp(128, 224, 1 - u * 0.35),
-          b: rim ? (rand() > 0.82 ? 255 : 70) : 255,
+          r: rim ? (rand() > 0.80 ? 236 : 16) : lerp(18, 74, 1 - u * 0.5),
+          g: rim ? (rand() > 0.80 ? 244 : 26) : lerp(128, 226, 1 - u * 0.35),
+          b: rim ? (rand() > 0.80 ? 255 : 68) : 255,
           ch: nextWingChar()
         });
       }
-      for (let i = 0; i < 66; i++) {
+      for (let i = 0; i < 74; i++) {
         const u = Math.sqrt(rand());
         const ang = lerp(-1.18, -0.15, rand());
-        const span = 0.155;
+        const span = 0.175;
         const wx = side * (0.012 + u * span * Math.cos(ang * 0.5));
         const wy = u * span * Math.sin(ang) * 0.92;
         const rim = u > 0.82;
         butterflyPts.push({
           side, x: wx, y: wy, z: 0,
-          r: rim ? 16 : lerp(18, 68, 1 - u * 0.5),
-          g: rim ? 26 : lerp(114, 206, 1 - u * 0.38),
+          r: rim ? 16 : lerp(16, 66, 1 - u * 0.5),
+          g: rim ? 26 : lerp(114, 210, 1 - u * 0.38),
           b: rim ? 64 : 255,
           ch: nextWingChar()
         });
       }
     }
-    for (let i = 0; i <= 6; i++) {
-      butterflyPts.push({ side: 0, x: 0, y: (i / 6 - 0.5) * 0.15, z: 0.01, r: 28, g: 34, b: 60, ch: "|" });
+    for (let i = 0; i <= 7; i++) {
+      butterflyPts.push({ side: 0, x: 0, y: (i / 7 - 0.5) * 0.17, z: 0.01, r: 24, g: 32, b: 58, ch: "|" });
     }
 
-    // Парящие лепестки + мягкое боке на фоне (чтобы низ экрана дышал светом)
+    // Парящие лепестки и тёплая пыльца на фоне
     const floaters = [];
-    for (let i = 0; i < 28; i++) {
-      const isPetal = i < 11;
+    for (let i = 0; i < 24; i++) {
+      const isPetal = i < 9;
       floaters.push({
         isPetal,
-        xNorm: rand(),
-        yNorm: rand(),
-        speed: isPetal ? 0.016 + rand() * 0.020 : -(0.008 + rand() * 0.015),
-        drift: 0.015 + rand() * 0.026,
+        xNorm: rand(), yNorm: rand(),
+        speed: isPetal ? 0.015 + rand() * 0.018 : -(0.008 + rand() * 0.014),
+        drift: 0.014 + rand() * 0.022,
         phase: rand() * Math.PI * 2,
-        size: isPetal ? 11 + rand() * 5 : 1.2 + rand() * 1.5,
+        size: isPetal ? 11 + rand() * 4 : 1.2 + rand() * 1.4,
         ch: isPetal ? (rand() > 0.5 ? "✿" : "~") : "·",
         color: isPetal
-          ? `rgba(${248 + ((rand() * 7) | 0)}, ${154 + ((rand() * 52) | 0)}, ${190 + ((rand() * 38) | 0)}, ${(0.24 + rand() * 0.28).toFixed(2)})`
-          : `rgba(255, 224, 178, ${(0.20 + rand() * 0.32).toFixed(2)})`
+          ? `rgba(${248 + ((rand() * 7) | 0)}, ${154 + ((rand() * 50) | 0)}, ${192 + ((rand() * 36) | 0)}, ${(0.22 + rand() * 0.24).toFixed(2)})`
+          : `rgba(255, 224, 178, ${(0.18 + rand() * 0.28).toFixed(2)})`
       });
     }
 
-    const bokeh = [];
-    for (let i = 0; i < 10; i++) {
-      bokeh.push({
-        xNorm: rand(),
-        yNorm: 0.42 + rand() * 0.58,
-        r: 22 + rand() * 44,
-        phase: rand() * Math.PI * 2,
-        speed: 0.28 + rand() * 0.38,
-        warm: i % 2 === 0
-      });
-    }
-
-    // ================== CANVAS И Z-БУФЕР ==================
+    // ================== CANVAS И ПЛОТНЫЙ МОЗАИЧНЫЙ Z-БУФЕР ==================
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d", { alpha: false });
     const MONO = 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
 
     let W = 0, H = 0, DPR = 1;
-    let cellW = 6, cellH = 7, cols = 0, rows = 0;
+    let cellW = 5, cellH = 5.6, cols = 0, rows = 0;
     let zbuf, idxBuf, colorR, colorG, colorB, alphaBuf, charBuf;
-    let codeVisible = true;
-    let curBottomReserve = 0;
+    let codeVisible = true, curBottomReserve = 0;
 
     function allocBuffers() {
-      cols = Math.max(44, Math.floor(W / cellW));
-      rows = Math.max(44, Math.floor(H / cellH));
+      cols = Math.max(52, Math.floor(W / cellW));
+      rows = Math.max(52, Math.floor(H / cellH));
       const len = cols * rows;
       zbuf = new Float32Array(len);
       idxBuf = new Uint8Array(len);
@@ -2171,37 +1885,30 @@
       canvas.style.height = H + "px";
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-      cellW = clamp(Math.min(W / 76, H / 110), 4.5, 7.2);
-      cellH = cellW * 1.14;
+      // Мельче клетка = чётче, плотнее и сочнее букет (как в видео с лилиями!)
+      cellW = clamp(Math.min(W / 86, H / 124), 4.1, 6.4);
+      cellH = cellW * 1.12;
       allocBuffers();
-      if (curBottomReserve === 0) curBottomReserve = bottomDock.offsetHeight || 224;
+      if (curBottomReserve === 0) curBottomReserve = bottomDock.offsetHeight || 226;
     }
 
-    // ================== ЖЕСТЫ + ДВОЙНОЙ ТАП ==================
+    // ================== ЖЕСТЫ + 2× ТАП ==================
     let startTime = performance.now();
-    let userInteracted = false;
-    let hintDismissed = false;
-
+    let userInteracted = false, hintDismissed = false;
     function markInteracted() {
       userInteracted = true;
-      if (!hintDismissed) {
-        hintDismissed = true;
-        hintEl.classList.remove("show");
-      }
+      if (!hintDismissed) { hintDismissed = true; hintEl.classList.remove("show"); }
     }
 
     let userZoom = 1, targetUserZoom = 1;
     let rotY = 0, targetRotY = 0, velRotY = 0;
     let pitch = 0.24, targetPitch = 0.24;
-    let panX = 0, targetPanX = 0;
-    let panY = 0, targetPanY = 0;
+    let panX = 0, targetPanX = 0, panY = 0, targetPanY = 0;
+    const MIN_ZOOM = 0.62, MAX_ZOOM = 4.2;
 
-    const MIN_ZOOM = 0.60, MAX_ZOOM = 4.2;
     const activePointers = new Map();
-    let pinchStartDist = 0, pinchStartZoom = 1;
-    let prevMidX = 0, prevMidY = 0;
-    let isDraggingOne = false;
-    let lastSingleX = 0, lastSingleY = 0;
+    let pinchStartDist = 0, pinchStartZoom = 1, prevMidX = 0, prevMidY = 0;
+    let isDraggingOne = false, lastSingleX = 0, lastSingleY = 0;
     let tapDownTime = 0, tapDownX = 0, tapDownY = 0, tapMoved = false;
     let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
 
@@ -2216,10 +1923,8 @@
 
     function getPairMetrics() {
       const arr = Array.from(activePointers.values());
-      const dx = arr[1].x - arr[0].x;
-      const dy = arr[1].y - arr[0].y;
       return {
-        dist: Math.hypot(dx, dy),
+        dist: Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y),
         midX: (arr[0].x + arr[1].x) * 0.5,
         midY: (arr[0].y + arr[1].y) * 0.5
       };
@@ -2229,22 +1934,14 @@
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (activePointers.size === 1) {
-        isDraggingOne = true;
-        lastSingleX = e.clientX;
-        lastSingleY = e.clientY;
-        tapDownTime = performance.now();
-        tapDownX = e.clientX;
-        tapDownY = e.clientY;
-        tapMoved = false;
+        isDraggingOne = true; lastSingleX = e.clientX; lastSingleY = e.clientY;
+        tapDownTime = performance.now(); tapDownX = e.clientX; tapDownY = e.clientY; tapMoved = false;
         velRotY = 0;
       } else if (activePointers.size === 2) {
-        isDraggingOne = false;
-        markInteracted();
+        isDraggingOne = false; markInteracted();
         const m = getPairMetrics();
-        pinchStartDist = Math.max(10, m.dist);
-        pinchStartZoom = targetUserZoom;
-        prevMidX = m.midX;
-        prevMidY = m.midY;
+        pinchStartDist = Math.max(10, m.dist); pinchStartZoom = targetUserZoom;
+        prevMidX = m.midX; prevMidY = m.midY;
       }
     });
 
@@ -2252,26 +1949,20 @@
       if (!activePointers.has(e.pointerId)) return;
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (activePointers.size === 1 && isDraggingOne) {
-        const dx = e.clientX - lastSingleX;
-        const dy = e.clientY - lastSingleY;
-        lastSingleX = e.clientX;
-        lastSingleY = e.clientY;
+        const dx = e.clientX - lastSingleX, dy = e.clientY - lastSingleY;
+        lastSingleX = e.clientX; lastSingleY = e.clientY;
         if (Math.hypot(e.clientX - tapDownX, e.clientY - tapDownY) > 7) tapMoved = true;
         if (Math.abs(dx) + Math.abs(dy) > 0.6) markInteracted();
-        targetRotY += dx * 0.0085;
-        velRotY = dx * 0.006;
-        targetPitch = clamp(targetPitch + dy * 0.0058, -0.45, 0.78);
+        targetRotY += dx * 0.0085; velRotY = dx * 0.006;
+        targetPitch = clamp(targetPitch + dy * 0.0058, -0.45, 0.85);
       } else if (activePointers.size === 2) {
         markInteracted();
         const m = getPairMetrics();
         if (m.dist > 4) {
           targetUserZoom = clamp(pinchStartZoom * (m.dist / pinchStartDist), MIN_ZOOM, MAX_ZOOM);
-          targetPanX += (m.midX - prevMidX);
-          targetPanY += (m.midY - prevMidY);
-          prevMidX = m.midX;
-          prevMidY = m.midY;
-          clampPan();
-          syncZoomUI();
+          targetPanX += (m.midX - prevMidX); targetPanY += (m.midY - prevMidY);
+          prevMidX = m.midX; prevMidY = m.midY;
+          clampPan(); syncZoomUI();
         }
       }
     });
@@ -2280,128 +1971,92 @@
       if (activePointers.size === 1 && isDraggingOne && !tapMoved && performance.now() - tapDownTime < 260) {
         const now = performance.now();
         if (now - lastTapTime < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
-          haptic("light");
-          markInteracted();
-          if (targetUserZoom < 1.55) {
-            targetUserZoom = 2.05;
-          } else {
-            targetUserZoom = 1;
-            targetPanX = 0;
-            targetPanY = 0;
-          }
-          syncZoomUI();
-          lastTapTime = 0;
+          haptic("light"); markInteracted();
+          if (targetUserZoom < 1.55) targetUserZoom = 2.15;
+          else { targetUserZoom = 1; targetPanX = 0; targetPanY = 0; }
+          syncZoomUI(); lastTapTime = 0;
         } else {
-          lastTapTime = now;
-          lastTapX = e.clientX;
-          lastTapY = e.clientY;
+          lastTapTime = now; lastTapX = e.clientX; lastTapY = e.clientY;
         }
       }
       activePointers.delete(e.pointerId);
       if (activePointers.size === 1) {
         const rem = Array.from(activePointers.values())[0];
-        isDraggingOne = true;
-        lastSingleX = rem.x;
-        lastSingleY = rem.y;
-      } else if (activePointers.size === 0) {
-        isDraggingOne = false;
-      }
+        isDraggingOne = true; lastSingleX = rem.x; lastSingleY = rem.y;
+      } else if (activePointers.size === 0) isDraggingOne = false;
     }
     canvas.addEventListener("pointerup", endPointer);
     canvas.addEventListener("pointercancel", endPointer);
 
     canvas.addEventListener("wheel", e => {
-      e.preventDefault();
-      markInteracted();
-      const factor = Math.exp(-e.deltaY * 0.0012);
-      targetUserZoom = clamp(targetUserZoom * factor, MIN_ZOOM, MAX_ZOOM);
-      clampPan();
-      syncZoomUI();
+      e.preventDefault(); markInteracted();
+      targetUserZoom = clamp(targetUserZoom * Math.exp(-e.deltaY * 0.0012), MIN_ZOOM, MAX_ZOOM);
+      clampPan(); syncZoomUI();
     }, { passive: false });
 
     btnZoomIn.addEventListener("click", () => {
       haptic("light"); markInteracted();
-      targetUserZoom = clamp(targetUserZoom * 1.28, MIN_ZOOM, MAX_ZOOM);
-      clampPan(); syncZoomUI();
+      targetUserZoom = clamp(targetUserZoom * 1.28, MIN_ZOOM, MAX_ZOOM); clampPan(); syncZoomUI();
     });
-
     btnZoomOut.addEventListener("click", () => {
       haptic("light"); markInteracted();
-      targetUserZoom = clamp(targetUserZoom / 1.28, MIN_ZOOM, MAX_ZOOM);
-      clampPan(); syncZoomUI();
+      targetUserZoom = clamp(targetUserZoom / 1.28, MIN_ZOOM, MAX_ZOOM); clampPan(); syncZoomUI();
     });
-
     btnReset.addEventListener("click", () => {
       haptic("light");
-      targetUserZoom = 1; targetPanX = 0; targetPanY = 0;
-      targetRotY = 0; targetPitch = 0.24; velRotY = 0;
+      targetUserZoom = 1; targetPanX = 0; targetPanY = 0; targetRotY = 0; targetPitch = 0.24; velRotY = 0;
       syncZoomUI();
     });
-
     btnCode.addEventListener("click", () => {
       haptic("light");
       codeVisible = !codeVisible;
       codeCard.classList.toggle("collapsed", !codeVisible);
       btnCode.classList.toggle("active-toggle", codeVisible);
     });
-
     btnReplay.addEventListener("click", () => {
       haptic("medium");
       startTime = performance.now();
-      userInteracted = false;
-      hintDismissed = false;
-      targetUserZoom = 1; userZoom = 1;
-      targetPanX = 0; panX = 0;
-      targetPanY = 0; panY = 0;
-      targetRotY = 0; rotY = 0; velRotY = 0;
-      targetPitch = 0.24; pitch = 0.24;
-      activeCodeIdx = -1;
-      replyOverrideUntil = 0;
-      lastAutoPhraseTick = performance.now();
-      hintEl.classList.remove("show");
-      syncZoomUI();
+      userInteracted = false; hintDismissed = false;
+      targetUserZoom = 1; userZoom = 1; targetPanX = 0; panX = 0; targetPanY = 0; panY = 0;
+      targetRotY = 0; rotY = 0; velRotY = 0; targetPitch = 0.24; pitch = 0.24;
+      activeCodeIdx = -1; replyOverrideUntil = 0; lastAutoPhraseTick = performance.now();
+      hintEl.classList.remove("show"); syncZoomUI();
     });
 
-    // ================== ПОЛЁТ БАБОЧКИ ==================
+    // ================== БАБОЧКА МОРФО ==================
     function getButterflyPose(t) {
       if (t < 4.5) {
-        const u = t / 4.5;
-        const ang = -1.6 + u * Math.PI * 1.55;
+        const u = t / 4.5, ang = -1.7 + u * Math.PI * 1.55;
         return {
-          x: Math.cos(ang) * lerp(1.55, 0.56, u),
-          y: lerp(0.32, 1.32, easeInOutCubic(u)) + Math.sin(t * 4.2) * 0.12,
-          z: Math.sin(ang) * 1.05 + 0.30,
+          x: Math.cos(ang) * lerp(1.55, 0.52, u),
+          y: lerp(0.18, 1.38, easeInOutCubic(u)) + Math.sin(t * 4.4) * 0.14,
+          z: Math.sin(ang) * 1.05 + 0.35,
           yaw: ang + Math.PI * 0.5,
-          flap: Math.sin(t * 17.5) * 0.96,
-          scale: 0.95
+          flap: Math.sin(t * 17.5) * 0.96, scale: 1.0
         };
       } else if (t < 11.4) {
         return {
-          x: CROWN_TULIP.x + 0.20 + Math.sin(t * 0.7) * 0.02,
-          y: CROWN_TULIP.y + 0.28 + Math.cos(t * 1.1) * 0.02,
-          z: CROWN_TULIP.z + 0.16,
-          yaw: -0.32 + Math.sin(t * 0.55) * 0.14,
-          flap: 0.24 + Math.sin(t * 3.8) * 0.40,
-          scale: 0.92
+          x: CROWN_TULIP.x + 0.36 + Math.sin(t * 0.7) * 0.03,
+          y: CROWN_TULIP.y + 0.24 + Math.cos(t * 1.1) * 0.02,
+          z: CROWN_TULIP.z + 0.32,
+          yaw: -0.36 + Math.sin(t * 0.55) * 0.14,
+          flap: 0.24 + Math.sin(t * 3.8) * 0.40, scale: 0.96
         };
       } else {
-        const u = t - 11.4;
-        const ang = 0.5 + u * 0.80;
-        const rad = 0.50 + 0.38 * Math.sin(clamp(u / 3.4, 0, 1) * Math.PI * 0.5);
+        const u = t - 11.4, ang = 0.4 + u * 0.85;
+        const rad = 0.46 + 0.42 * Math.sin(clamp(u / 3.4, 0, 1) * Math.PI * 0.5);
         return {
           x: Math.cos(ang) * rad,
-          y: 1.30 + Math.sin(u * 1.7) * 0.14,
-          z: Math.sin(ang) * rad * 0.78 + 0.28,
-          yaw: -ang + 0.75,
-          flap: Math.sin(t * 15.2) * 0.94,
-          scale: 0.95
+          y: 1.38 + Math.sin(u * 1.7) * 0.16,
+          z: Math.sin(ang) * rad * 0.82 + 0.30,
+          yaw: -ang + 0.78,
+          flap: Math.sin(t * 15.2) * 0.94, scale: 1.0
         };
       }
     }
 
     // ================== ГЛАВНЫЙ ЦИКЛ ==================
-    let autoBlend = 1.0;
-    let lastFrameTime = performance.now();
+    let autoBlend = 1.0, lastFrameTime = performance.now();
 
     function render(now) {
       const dt = clamp((now - lastFrameTime) / 1000, 0.001, 0.05);
@@ -2409,8 +2064,7 @@
       const t = (now - startTime) / 1000;
 
       if (!isDraggingOne && activePointers.size === 0 && Math.abs(velRotY) > 0.0001) {
-        targetRotY += velRotY;
-        velRotY *= 0.92;
+        targetRotY += velRotY; velRotY *= 0.92;
       }
 
       userZoom = lerp(userZoom, targetUserZoom, 0.16);
@@ -2418,104 +2072,72 @@
       pitch = lerp(pitch, targetPitch, 0.16);
       panX = lerp(panX, targetPanX, 0.16);
       panY = lerp(panY, targetPanY, 0.16);
-      const dockH = bottomDock.offsetHeight || 224;
-      curBottomReserve = lerp(curBottomReserve, dockH, 0.2);
+      curBottomReserve = lerp(curBottomReserve, bottomDock.offsetHeight || 226, 0.2);
       autoBlend = lerp(autoBlend, userInteracted ? 0.0 : 1.0, 0.08);
       actionPulse = Math.max(0, actionPulse - dt * 1.45);
       actionNod = Math.max(0, actionNod - dt * 1.7);
 
-      const topReserve = 50;
-      const sceneH = Math.max(155, H - curBottomReserve - topReserve);
+      const topReserve = 48;
+      const sceneH = Math.max(160, H - curBottomReserve - topReserve);
       const centerX = W * 0.5;
-      const centerY = topReserve + sceneH * 0.50;
+      const centerY = topReserve + sceneH * 0.51;
 
-      // Богатый бархатный фон с тёплым свечением за нижней частью букета
-      const bg = ctx.createRadialGradient(centerX, centerY * 0.96, 10, centerX, centerY, Math.max(W, H) * 0.78);
-      bg.addColorStop(0, "#260c1f");
-      bg.addColorStop(0.50, "#100612");
-      bg.addColorStop(1, "#060209");
+      // Чистый бархатный фон — сочные цвета букета горят как в ролике!
+      const bg = ctx.createRadialGradient(centerX, centerY * 0.95, 10, centerX, centerY, Math.max(W, H) * 0.78);
+      bg.addColorStop(0, "#190a14");
+      bg.addColorStop(0.55, "#070309");
+      bg.addColorStop(1, "#020103");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      const floorGlow = ctx.createRadialGradient(centerX, H - curBottomReserve * 0.55, 8, centerX, H - curBottomReserve * 0.45, Math.max(W * 0.78, 280));
-      floorGlow.addColorStop(0, "rgba(210, 74, 134, 0.20)");
-      floorGlow.addColorStop(0.55, "rgba(128, 38, 86, 0.08)");
-      floorGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = floorGlow;
-      ctx.fillRect(0, 0, W, H);
-
-      // Мягкие огоньки боке снизу
-      for (let i = 0; i < bokeh.length; i++) {
-        const bk = bokeh[i];
-        const bx = bk.xNorm * W + Math.sin(t * bk.speed + bk.phase) * 18;
-        const by = bk.yNorm * H + Math.cos(t * bk.speed * 0.8 + bk.phase) * 12;
-        const a = 0.032 + 0.022 * Math.sin(t * 1.1 + bk.phase);
-        ctx.fillStyle = bk.warm
-          ? `rgba(255, 198, 152, ${a.toFixed(3)})`
-          : `rgba(255, 118, 178, ${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(bx, by, bk.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       if (actionPulse > 0.01) {
         const [gr, gg, gb] = actionGlow;
-        const pGrad = ctx.createRadialGradient(centerX, centerY, 12, centerX, centerY, Math.max(W, H) * 0.62);
-        pGrad.addColorStop(0, `rgba(${gr},${gg},${gb},${(actionPulse * 0.28).toFixed(3)})`);
+        const pGrad = ctx.createRadialGradient(centerX, centerY, 12, centerX, centerY, Math.max(W, H) * 0.60);
+        pGrad.addColorStop(0, `rgba(${gr},${gg},${gb},${(actionPulse * 0.26).toFixed(3)})`);
         pGrad.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = pGrad;
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Парящие лепестки и пыльца
       for (let i = 0; i < floaters.length; i++) {
         const fl = floaters[i];
-        let yy = (fl.yNorm + t * fl.speed) % 1;
-        if (yy < 0) yy += 1;
+        let yy = (fl.yNorm + t * fl.speed) % 1; if (yy < 0) yy += 1;
         const xx = fl.xNorm + Math.sin(t * 0.65 + fl.phase) * fl.drift;
         ctx.fillStyle = fl.color;
         if (fl.isPetal) {
           ctx.font = `400 ${fl.size.toFixed(0)}px ${MONO}`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(fl.ch, xx * W, yy * H);
-        } else {
-          ctx.fillRect(xx * W, yy * H, fl.size, fl.size);
-        }
+        } else ctx.fillRect(xx * W, yy * H, fl.size, fl.size);
       }
 
       const buildProg = clamp(t / 3.9, 0, 1.35);
-      const baseFocal = Math.min(sceneH * 0.98, W * 1.50);
-      const camDist = Math.max(5.15, baseFocal / Math.min((sceneH * 0.80) / 3.06, (W * 0.90) / 3.38));
+      const baseFocal = Math.min(sceneH * 0.96, W * 1.48);
+      // Подбираем дистанцию так, чтобы весь пышный букет поместился с воздухом по краям
+      const camDist = Math.max(5.05, baseFocal / Math.min((sceneH * 0.86) / 3.05, (W * 0.92) / 2.86));
 
-      const zoomIn = easeInOutCubic(clamp((t - 6.2) / 3.0, 0, 1));
+      const zoomIn = easeInOutCubic(clamp((t - 6.2) / 2.8, 0, 1));
       const zoomOut = easeInOutCubic(clamp((t - 10.6) / 2.6, 0, 1));
       const autoZ = zoomIn * (1 - zoomOut) * autoBlend;
 
       const camTX = lerp(0, HERO_TULIP.x, autoZ);
-      const camTY = lerp(-0.06, HERO_TULIP.y + 0.08, autoZ);
-      const camTZ = lerp(0, HERO_TULIP.z - 0.12, autoZ);
+      const camTY = lerp(-0.04, HERO_TULIP.y + 0.04, autoZ);
+      const camTZ = lerp(0, HERO_TULIP.z - 0.14, autoZ);
 
       let autoRotY = 0;
-      if (t < 4.2) {
-        autoRotY = lerp(-0.38, 0.18, easeInOutCubic(t / 4.2));
-      } else if (t < 6.2) {
-        autoRotY = lerp(0.18, -0.06, easeInOutCubic((t - 4.2) / 2.0));
-      } else {
-        autoRotY = Math.sin((t - 6.2) * 0.42) * (0.38 - 0.22 * autoZ);
-      }
+      if (t < 4.2) autoRotY = lerp(-0.42, 0.20, easeInOutCubic(t / 4.2));
+      else if (t < 6.2) autoRotY = lerp(0.20, -0.06, easeInOutCubic((t - 4.2) / 2.0));
+      else autoRotY = Math.sin((t - 6.2) * 0.42) * (0.40 - 0.28 * autoZ);
 
       const hugSway = Math.sin(actionNod * Math.PI * 2) * actionNod * 0.075;
       const pulseZoom = 1 + Math.sin(actionPulse * Math.PI) * actionZoomBump;
       const finalRotY = autoRotY * autoBlend + rotY + hugSway;
       const finalPitch = lerp(pitch, 0.18, autoZ);
-      const totalZoom = (1 + autoZ * 0.78) * userZoom * pulseZoom;
+      const totalZoom = (1 + autoZ * 1.05) * userZoom * pulseZoom;
       const effectiveFocal = baseFocal * totalZoom;
 
-      // Показываем подсказку после сборки, но только пока юзер сам не коснулся
       if (t > 4.2 && !hintDismissed && !modalOpen) hintEl.classList.add("show");
 
-      // Авто-ротация записок в карточке
       if (now >= replyOverrideUntil && now - lastAutoPhraseTick > CONFIG.phraseIntervalMs) {
         curPhraseIdx = (curPhraseIdx + 1) % CONFIG.phrases.length;
         lastAutoPhraseTick = now;
@@ -2527,8 +2149,8 @@
       let lineIdx = 0;
       if (t < 1.2) lineIdx = Math.floor((t / 1.2) * 7);
       else if (t < 2.1) lineIdx = 7 + Math.floor(((t - 1.2) / 0.9) * 3);
-      else if (t < 2.7) lineIdx = 10 + Math.floor(((t - 2.1) / 0.6) * 2);
-      else if (t < 4.2) lineIdx = 12 + Math.floor(((t - 2.7) / 1.5) * 4);
+      else if (t < 2.7) lineIdx = 10 + Math.floor(((t - 2.1) / 0.6) * 3);
+      else if (t < 4.2) lineIdx = 13 + Math.floor(((t - 2.7) / 1.5) * 3);
       else if (t < 6.2) lineIdx = 16;
       else if (t < 12.6) lineIdx = 17;
       else lineIdx = 16 + (Math.floor(t / 3) % 2);
@@ -2539,13 +2161,13 @@
 
       const cy = Math.cos(finalRotY), sy = Math.sin(finalRotY);
       const cp = Math.cos(finalPitch), sp = Math.sin(finalPitch);
-      const lx = -0.32, ly = 0.68, lz = 0.66;
-      const scatterFront = buildProg < 1.28;
+      const lx = -0.32, ly = 0.72, lz = 0.62;
+      const scatterFront = buildProg < 1.26;
       const breezeOn = smoothstep(3.2, 5.0, t);
-      const breezeX = Math.sin(t * 1.15) * 0.012 * breezeOn;
-      const breezeZ = Math.cos(t * 0.85) * 0.010 * breezeOn;
-      const allowGapFill = totalZoom > 1.32;
+      const breezeX = Math.sin(t * 1.15) * 0.010 * breezeOn;
+      const breezeZ = Math.cos(t * 0.85) * 0.008 * breezeOn;
 
+      // Проекция всех точек букета в Z-буфер
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         let px = p.x, py = p.y, pz = p.z;
@@ -2553,39 +2175,30 @@
 
         if (p.sway > 0) {
           const k = p.sway * (0.75 + 0.25 * Math.sin(t * 1.6 + p.swaySeed));
-          px += breezeX * k;
-          pz += breezeZ * k;
+          px += breezeX * k; pz += breezeZ * k;
         }
-
         if (scatterFront) {
           const delta = buildProg - p.order;
-          if (delta < -0.24) continue;
+          if (delta < -0.22) continue;
           if (delta < 0) {
-            const sc = -delta / 0.24;
-            const sc2 = sc * sc;
-            px += p.sx * sc2 * 1.20;
-            py += p.sy * sc2 * 0.90;
-            pz += p.sz * sc2 * 1.20;
-            alphaMul = clamp(1 - sc * 0.78, 0.20, 1);
+            const sc = -delta / 0.22, sc2 = sc * sc;
+            px += p.sx * sc2 * 1.25; py += p.sy * sc2 * 0.90; pz += p.sz * sc2 * 1.25;
+            alphaMul = clamp(1 - sc * 0.72, 0.28, 1);
           }
         }
 
-        const rx0 = px - camTX;
-        const ry0 = py - camTY;
-        const rz0 = pz - camTZ;
-
+        const rx0 = px - camTX, ry0 = py - camTY, rz0 = pz - camTZ;
         const rx = rx0 * cy + rz0 * sy;
         const rz = -rx0 * sy + rz0 * cy;
         const fy = ry0 * cp - rz * sp;
         const fz = ry0 * sp + rz * cp;
 
         const depth = camDist - fz;
-        if (depth < 0.35) continue;
+        if (depth < 0.32) continue;
 
         const scale = effectiveFocal / depth;
         const sx = centerX + panX + rx * scale;
         const syScr = centerY + panY - fy * scale;
-
         const col = (sx / cellW) | 0;
         const row = (syScr / cellH) | 0;
         if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
@@ -2599,42 +2212,38 @@
           const nfy = p.ny * cp - nrz * sp;
           const nfz = p.ny * sp + nrz * cp;
           let dot = nrx * lx + nfy * ly + nfz * lz;
-          dot = p.twoSided ? Math.abs(dot) * 0.80 + 0.20 : Math.max(0, dot);
+          dot = p.twoSided ? Math.abs(dot) * 0.74 + 0.26 : Math.max(0, dot);
 
-          const shade = (0.50 + 0.56 * dot) * alphaMul;
-          const spec = Math.pow(Math.max(0, nfz * 0.78 + nfy * 0.42), 7) * p.spec * alphaMul;
+          const shade = 0.56 + 0.54 * dot;
+          const spec = Math.pow(Math.max(0, nfz * 0.78 + nfy * 0.44), 7) * p.spec;
 
           const cr = clamp((p.r * shade + spec * 255) | 0, 0, 255);
           const cg = clamp((p.g * shade + spec * 255) | 0, 0, 255);
           const cb = clamp((p.b * shade + spec * 255) | 0, 0, 255);
 
-          colorR[cellIdx] = cr;
-          colorG[cellIdx] = cg;
-          colorB[cellIdx] = cb;
+          colorR[cellIdx] = cr; colorG[cellIdx] = cg; colorB[cellIdx] = cb;
           alphaBuf[cellIdx] = alphaMul;
           charBuf[cellIdx] = p.ch;
           idxBuf[cellIdx] = p.kind;
 
-          // Мягкое заполнение пустых клеток при сильном зуме (не затирает текст!)
+          // Авто-уплотнение соседних пустых клеток (сплошная бархатная бумага и лепестки без дыр!)
           const pxStep = p.step * scale;
-          if (allowGapFill && pxStep > cellW * 1.15) {
-            const span = pxStep > cellW * 2.0 ? 2 : 1;
-            const fillDepth = depth + 0.05;
+          if (pxStep > cellW * 0.88) {
+            const span = pxStep > cellW * 1.95 ? 2 : 1;
+            const fillDepth = depth + 0.04;
             for (let dr = 0; dr <= span; dr++) {
-              const nr = row + dr;
-              if (nr >= rows) continue;
+              const nr = row + dr; if (nr >= rows) continue;
               for (let dc = 0; dc <= span; dc++) {
                 if (dr === 0 && dc === 0) continue;
-                const nc = col + dc;
-                if (nc >= cols) continue;
+                const nc = col + dc; if (nc >= cols) continue;
                 const ni = nr * cols + nc;
-                if (idxBuf[ni] !== 0) continue;
-                zbuf[ni] = fillDepth;
-                colorR[ni] = cr;
-                colorG[ni] = cg;
-                colorB[ni] = cb;
-                alphaBuf[ni] = alphaMul * (p.kind === 4 ? 0.68 : 0.85);
-                idxBuf[ni] = 3;
+                if (idxBuf[ni] !== 0 && zbuf[ni] <= depth + 0.14) continue;
+                if (fillDepth < zbuf[ni]) {
+                  zbuf[ni] = fillDepth;
+                  colorR[ni] = cr; colorG[ni] = cg; colorB[ni] = cb;
+                  alphaBuf[ni] = alphaMul;
+                  idxBuf[ni] = 3;
+                }
               }
             }
           }
@@ -2650,8 +2259,7 @@
         let lx0 = w.x * bp.scale, ly0 = w.y * bp.scale, lz0 = w.z * bp.scale;
         if (w.side !== 0) {
           const ax = Math.abs(lx0);
-          lx0 = w.side * ax * fCos;
-          lz0 += ax * fSin;
+          lx0 = w.side * ax * fCos; lz0 += ax * fSin;
         }
         const wx = bp.x + lx0 * bCosY + lz0 * bSinY;
         const wy = bp.y + ly0 * 0.82 - lz0 * 0.18;
@@ -2664,7 +2272,7 @@
         const fz = ry0 * sp + rz * cp;
 
         const depth = camDist - fz;
-        if (depth < 0.35) continue;
+        if (depth < 0.32) continue;
 
         const scale = effectiveFocal / depth;
         const col = ((centerX + panX + rx * scale) / cellW) | 0;
@@ -2674,22 +2282,19 @@
         const cellIdx = row * cols + col;
         if (depth < zbuf[cellIdx]) {
           zbuf[cellIdx] = depth;
-          colorR[cellIdx] = w.r;
-          colorG[cellIdx] = w.g;
-          colorB[cellIdx] = w.b;
-          alphaBuf[cellIdx] = 1.0;
-          charBuf[cellIdx] = w.ch;
-          idxBuf[cellIdx] = 2;
+          colorR[cellIdx] = w.r; colorG[cellIdx] = w.g; colorB[cellIdx] = w.b;
+          alphaBuf[cellIdx] = 1.0; charBuf[cellIdx] = w.ch; idxBuf[cellIdx] = 2;
         }
       }
 
-      const fontSize = Math.max(5.4, cellH * 1.02);
+      // ОТРИСОВКА ПЛОТНОЙ ЦВЕТНОЙ ASCII-МОЗАИКИ (как в ролике с лилиями!)
+      const fontSize = Math.max(4.6, cellH * 0.94);
       ctx.font = `700 ${fontSize.toFixed(1)}px ${MONO}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      const tw = cellW + 0.55;
-      const th = cellH + 0.55;
+      const tw = cellW + 0.45;
+      const th = cellH + 0.45;
 
       for (let r = 0; r < rows; r++) {
         const py = r * cellH + cellH * 0.5;
@@ -2703,70 +2308,62 @@
           const cr = colorR[i], cg = colorG[i], cb = colorB[i];
           const ta = alphaBuf[i];
 
-          let bgA = 0.36 * ta;
-          if (kind === 4) bgA = 0.24 * ta;
-          else if (kind === 5) bgA = 0.32 * ta;
-          else if (kind === 2) bgA = 0.44;
-          else if (kind === 3) bgA = 0.26 * ta;
-
-          ctx.fillStyle = `rgba(${cr},${cg},${cb},${bgA.toFixed(2)})`;
+          // Непрозрачная яркая плитка: букет перестаёт быть "прозрачной сеткой"!
+          if (ta >= 0.98) {
+            ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+          } else {
+            ctx.fillStyle = `rgba(${cr},${cg},${cb},${ta.toFixed(2)})`;
+          }
           ctx.fillRect(px - tw * 0.5, py - th * 0.5, tw, th);
 
-          if (kind !== 3 && charBuf[i] !== " ") {
-            const boost = kind === 4 ? 22 : kind === 5 ? 28 : 34;
-            ctx.fillStyle = `rgb(${Math.min(255, cr + boost)},${Math.min(255, cg + boost - 2)},${Math.min(255, cb + boost)})`;
-            ctx.fillText(charBuf[i], px, py + 0.25);
+          // Контрастный символ внутри каждой основной плитки
+          if (kind !== 3 && charBuf[i] && charBuf[i] !== " ") {
+            const lum = cr * 0.299 + cg * 0.587 + cb * 0.114;
+            if (lum > 142) {
+              ctx.fillStyle = `rgba(${(cr * 0.56) | 0},${(cg * 0.52) | 0},${(cb * 0.56) | 0},${ta.toFixed(2)})`;
+            } else {
+              ctx.fillStyle = `rgba(${Math.min(255, cr + 56)},${Math.min(255, cg + 50)},${Math.min(255, cb + 56)},${ta.toFixed(2)})`;
+            }
+            ctx.fillText(charBuf[i], px, py + 0.2);
           }
         }
       }
 
+      // Мерцающие капельки росы
       if (buildProg > 0.90) {
         const dewVis = smoothstep(0.90, 1.15, buildProg);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
         for (let i = 0; i < dewdrops.length; i++) {
           const dw = dewdrops[i];
           const twinkle = Math.sin(t * 2.4 + dw.phase);
-          if (twinkle < 0.62) continue;
-          const bright = ((twinkle - 0.62) / 0.38) * dewVis;
-
+          if (twinkle < 0.64) continue;
+          const bright = ((twinkle - 0.64) / 0.36) * dewVis;
           const k = dw.sway * (0.75 + 0.25 * Math.sin(t * 1.6 + dw.seed));
-          const rx0 = dw.x + breezeX * k - camTX;
-          const ry0 = dw.y - camTY;
-          const rz0 = dw.z + breezeZ * k - camTZ;
-          const rx = rx0 * cy + rz0 * sy;
-          const rz = -rx0 * sy + rz0 * cy;
-          const fy = ry0 * cp - rz * sp;
-          const fz = ry0 * sp + rz * cp;
-          const depth = camDist - fz;
-          if (depth < 0.35) continue;
-
+          const rx0 = dw.x + breezeX * k - camTX, ry0 = dw.y - camTY, rz0 = dw.z + breezeZ * k - camTZ;
+          const rx = rx0 * cy + rz0 * sy, rz = -rx0 * sy + rz0 * cy;
+          const fy = ry0 * cp - rz * sp, fz = ry0 * sp + rz * cp;
+          const depth = camDist - fz; if (depth < 0.32) continue;
           const scale = effectiveFocal / depth;
-          const sx = centerX + panX + rx * scale;
-          const syScr = centerY + panY - fy * scale;
-          const col = (sx / cellW) | 0;
-          const row = (syScr / cellH) | 0;
+          const sx = centerX + panX + rx * scale, syScr = centerY + panY - fy * scale;
+          const col = (sx / cellW) | 0, row = (syScr / cellH) | 0;
           if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
           if (depth > zbuf[row * cols + col] + 0.16) continue;
-
-          const sz = Math.min(18, (6 + bright * 6) * Math.min(1.5, totalZoom));
+          const sz = Math.min(18, (6 + bright * 5) * Math.min(1.5, totalZoom));
           ctx.font = `700 ${sz.toFixed(1)}px ${MONO}`;
-          ctx.fillStyle = `rgba(255, 250, 255, ${(bright * 0.92).toFixed(2)})`;
+          ctx.fillStyle = `rgba(255, 252, 255, ${(bright * 0.92).toFixed(2)})`;
           ctx.fillText("✦", sx, syScr);
         }
       }
 
+      // Салют реакций
       if (bursts.length > 0) {
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.age += dt;
           if (b.age >= b.life) { bursts.splice(i, 1); continue; }
           const u = b.age / b.life;
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          b.vy += 120 * dt;
+          b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 120 * dt;
           const wobble = Math.sin(b.age * 6.5 + b.wobblePhase) * b.wobbleAmp * u;
           const fade = 1 - smoothstep(0.55, 1.0, u);
           const popScale = Math.min(1, u * 6.5) * (0.85 + 0.25 * (1 - u));
@@ -2782,9 +2379,7 @@
 
     window.addEventListener("resize", resize);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
-    if (tg && tg.onEvent) {
-      try { tg.onEvent("viewportChanged", resize); } catch (e) {}
-    }
+    if (tg && tg.onEvent) { try { tg.onEvent("viewportChanged", resize); } catch (e) {} }
 
     resize();
     syncZoomUI();
@@ -2792,3 +2387,4 @@
   </script>
 </body>
 </html>
+
